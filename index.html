@@ -11068,6 +11068,18 @@ setInterval(()=>{if(!blkOn())return;document.querySelectorAll("#exRows .ex-card"
   const res=x.blocks.filter(b=>b.k==="wod"&&b.r);const big=v.querySelector(".big-result");if(big&&res.length>1){let k=0;big.innerHTML=x.blocks.filter(b=>b.k==="wod").map(b=>{k++;return b.r?`<span class="wb-big"><small>${esc(b.n||"WOD "+k)}</small>${esc(b.r)}</span>`:""}).join("")}
 }catch(e){}}}
 
+/* v146: Planificar → «Apuntar este entreno» abre el registro por bloques (calentamiento + bloque principal) y animaciones con el estilo realista */
+{const _rp=renderPlan;renderPlan=function(){_rp();const v=$("#v-plan"),st=plState();if(!v||!st?.a||plStep<4)return;
+  v.querySelectorAll(".pl-anim").forEach(b=>b.classList.add("an-flat-scope"));
+  const go=$("#plGo");if(!go||mode==="gym")return;
+  go.onclick=()=>{const P=plMake(st.a,st.s||1),W=plWorkout(P),int=Number(st.a.int)||2;
+    const main={f:{k:"str",s:"Series"},m:{k:"str",s:"Series"},c:{k:"wod",s:"Intervalos"},h:{k:"wod",s:"AMRAP"},r:{k:"cool",s:"Movilidad"}}[P.type]||{k:"wod",s:"For Time"};
+    const mins=P.type==="h"?Math.max(8,Math.round(P.T*.5/(P.T>=45?2:1))):null;
+    const secs=d=>{const m=/(\d+)\s*min/.exec(d||"");if(m)return Number(m[1])*60;const s2=/(\d+)\s*s\b/.exec(d||"");return s2?Number(s2[1]):null};
+    const warm=P.warm.map(w=>({name:w.n,time:secs(w.dose),b:0}));
+    const ex=W.exercises.map(e=>({...e,b:1}));
+    openForm({...W,exercises:[...warm,...ex],blocks:[{k:"warm",s:"Movilidad",m:P.T<=30?5:7},{...main,...(mins?{m:mins}:{})}],type:main.s,date:today()})}}}
+
 </script>
 
 <script>{const s=document.getElementById("splash");if(s){const b=document.getElementById("brand");if(b){const c=b.cloneNode(true);["id","role","tabindex","title","aria-label"].forEach(a=>c.removeAttribute(a));s.appendChild(c)}

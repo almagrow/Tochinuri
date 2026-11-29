@@ -3043,6 +3043,31 @@ button.cd{border:0;font:inherit;font-family:var(--f-mono);cursor:pointer;padding
 .tp-h{font-size:28px;font-weight:900;letter-spacing:-.02em;color:#0B1F4D}
 .tp-errs{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px;color:#0B1F4D}
 .tp-errs li{padding:7px 11px;border-radius:12px;background:#fff;font-weight:700;font-size:14px}
+
+/* v147: calorías con MET en tres niveles */
+.kc2{align-items:flex-start}.kc2-m{display:flex;flex-direction:column;gap:2px;min-width:0}
+.kc2-rg{font-size:13.5px;opacity:.9;font-weight:600}
+.kc2-lv{display:flex;align-items:center;gap:4px;margin:6px 0 2px}.kc2-lv i{width:18px;height:6px;border-radius:9px;background:rgba(255,255,255,.35)}.kc2-lv i.on{background:#fff}.kc2-lv span{margin-left:6px;font-size:12.5px;font-weight:800;letter-spacing:.02em}
+.kc2-act{margin:8px 0 14px;display:flex;flex-direction:column;gap:8px}
+.kc2-up{margin:0;font-size:13.5px;color:var(--muted)}
+.kc2-eff{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}
+.kc2-eff label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.kc2-eff select,.kc2-eff input{min-height:42px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:15px;padding:6px 10px;width:100%}
+.kc2-eff .btn{min-height:42px}
+.kc2-how{border:1px solid var(--line);border-radius:14px;padding:8px 12px;background:var(--surface)}.kc2-how summary{font-weight:800;cursor:pointer}
+.kc2-f{margin:8px 0;font-size:13px;color:var(--muted)}
+.kcb{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.kcb-h{display:flex;gap:8px;align-items:baseline}.kcb-h span{flex:1;color:var(--muted);font-size:12.5px}.kcb-h em,.kcb-r em{font-style:normal;font-weight:800}
+.kcb-r{display:grid;grid-template-columns:1fr auto 52px;gap:8px;font-size:13.5px;padding:3px 0;border-bottom:1px dashed var(--line)}.kcb-r small{color:var(--muted)}.kcb-r em{text-align:right}
+.kcb-rest{color:var(--muted)}
+.kc2-warn{margin:0;font-size:12px;color:var(--muted)}
+.eff-box{border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;margin:0 0 10px;background:var(--surface)}
+.eff-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.eff-h b{font-size:17px}.eff-k{font-size:14px;color:var(--muted)}.eff-k b{color:var(--ink);font-size:16px}
+.eff-rpe{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.eff-rpe input{position:absolute;opacity:0;pointer-events:none}
+.eff-rpe label{display:grid;place-items:center;height:36px;border-radius:10px;border:1.5px solid var(--line);font-weight:800;font-size:14px;cursor:pointer;background:var(--surface)}
+.eff-rpe input:checked+label{background:var(--brand);border-color:var(--brand);color:#fff}
+.eff-row{display:flex;gap:10px;align-items:end;justify-content:space-between;margin-top:8px}.eff-row small{color:var(--muted);flex:1}
+.eff-hr{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700;color:var(--muted);width:120px}.eff-hr input{min-height:40px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:15px;padding:6px 10px}
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.97.0"></script>
@@ -4544,7 +4569,7 @@ $("#wodForm").addEventListener("submit",async ev=>{
   const old=workouts.find(w=>w.id===editingId);
   const gym=formKind==="gym";
   const w={id:editingId||newId(),date,name:$("#fName").value.trim(),type:gym?"Gym":(document.querySelector("[name=ftype]:checked")||{}).value||"Otro",
-    result:gym?"":$("#fResult").value.trim(),duration:durS,notes:$("#fNotes").value.trim(),exercises,photo:formPhoto||null,level:gym?null:getLevel(),pains:readPains(),...(typeof readSE==="function"?readSE():{}),...(!gym&&typeof blkRead==="function"?blkRead():{}),pair:!gym&&$("#fPair").checked?{name:$("#fPairName").value.trim()||null}:null,createdAt:old?.createdAt||Date.now()};
+    result:gym?"":$("#fResult").value.trim(),duration:durS,notes:$("#fNotes").value.trim(),exercises,photo:formPhoto||null,level:gym?null:getLevel(),pains:readPains(),...(typeof readSE==="function"?readSE():{}),...(typeof effRead==="function"?effRead():{}),...(!gym&&typeof blkRead==="function"?blkRead():{}),pair:!gym&&$("#fPair").checked?{name:$("#fPairName").value.trim()||null}:null,createdAt:old?.createdAt||Date.now()};
   if(gym)w.kind="gym";else if(old?.kind==="casa")w.kind="casa";
   if(lifts.length)w.lifts=lifts;
   if(!store)return err("Tus datos aún se están cargando. Espera un momento y vuelve a guardar.");
@@ -11079,6 +11104,127 @@ setInterval(()=>{if(!blkOn())return;document.querySelectorAll("#exRows .ex-card"
     const warm=P.warm.map(w=>({name:w.n,time:secs(w.dose),b:0}));
     const ex=W.exercises.map(e=>({...e,b:1}));
     openForm({...W,exercises:[...warm,...ex],blocks:[{k:"warm",s:"Movilidad",m:P.T<=30?5:7},{...main,...(mins?{m:mins}:{})}],type:main.s,date:today()})}}}
+
+/* ================= v147: calculadora de calorías con MET en tres niveles =================
+   kcal = MET × 3,5 × peso (kg) × minutos / 200
+   · Nivel 1 (básica): tipo de entreno y duración.
+   · Nivel 2 (avanzada): cada ejercicio con su MET (lista de la usuaria), repeticiones, cargas, rondas, tiempo de trabajo, descansos y esfuerzo percibido.
+   · Nivel 3 (personalizada): pulsaciones medias del reloj + edad, sexo y peso (fórmula de Keytel, 2005).
+   Siempre se muestra como aproximado, con un margen (±30 %, ±20 % o ±12 %). */
+const KC={rest:1.8,trans:4,warm:3,cool:2.3,extra:2.5};
+/* MET por ejercicio: [mínimo, máximo]. El esfuerzo decide dónde cae dentro del rango */
+const MET_LIST=[
+ [/double.?under/,[10,12.3]],[/comba|jump ?rope|single.?under/,[9.3,12]],[/sprint/,[10,15]],[/shuttle|ida y vuelta/,[9.3,11]],[/escaladora|stair/,[9,10]],
+ [/battle|cuerdas de batida/,[7.3,12]],[/assault|echo|air ?bike/,[7,12]],[/\bski\b/,[7,11]],[/\b(row|remo)\b(?! con| en polea| al| invertido)|remo \(|remoergometro/,[4.5,11]],
+ [/\brun\b|carrera|correr|cinta/,[7.3,11]],[/eliptica/,[5,8]],[/bici|bike|spinning/,[5,9]],[/nadar|natacion|swim/,[6,10]],[/caminar|walk(?!ing lunge)|andar/,[3,4.5]],
+ [/burpee box|burpee.*over/,[7.3,9]],[/burpee/,[5.5,9]],[/kettlebell swing|kb swing|swing/,[7.3,9.8]],[/kettlebell snatch|kb snatch/,[7.3,9]],[/dumbbell snatch|db snatch|snatch con mancuerna/,[7.3,9]],
+ [/box jump|salto al cajon/,[5.5,9]],[/wall ?ball/,[5.5,9]],[/thruster/,[5.5,9]],[/muscle.?up/,[5.5,7]],[/rope climb|trepa/,[5.5,7]],[/handstand walk|caminar en pino/,[5.5,7]],
+ [/jump squat|sentadilla con salto/,[5.5,7]],[/walking lunge|zancada caminando/,[5.5,7]],[/step.?up|escalon|cajon/,[5.5,7]],[/goblet/,[5.5,7]],[/jumping jack|saltos de tijera/,[5.5,7]],
+ [/hang (power )?clean|hang (power )?snatch/,[3.8,5]],[/clean ?(and|&) ?jerk|clean y jerk|envion/,[3.8,6]],[/snatch|arrancada/,[3.8,6]],[/clean|cargada/,[3.8,6]],[/jerk/,[3.8,5]],
+ [/overhead squat|\bohs\b|front squat|back squat|sentadilla (frontal|trasera|con barra|libre)/,[3.8,5]],[/kettlebell deadlift|kb deadlift/,[3.8,5]],
+ [/romanian|rumano|\brdl\b|piernas rigidas/,[3,6.5]],[/deadlift|peso muerto/,[3.8,5.5]],[/leg press|prensa/,[3.8,5]],[/hip thrust/,[3,4.5]],
+ [/toes.?to.?bar|t2b|knees.?to/,[3.8,5]],[/handstand push|hspu|flexion en pino/,[3.8,5]],[/pistol/,[3.8,5]],[/bear crawl|paso de oso/,[3.8,5]],
+ [/pull.?up|dominada|chin.?up/,[3.8,6.5]],[/push.?up|flexion/,[3.8,6.5]],[/lunge|zancada/,[3.8,5]],[/martillo/,[3.8,5]],[/elevaciones laterales|lateral raise/,[3.8,5]],[/skull|press frances/,[3.8,5]],
+ [/remo con barra|remo con mancuerna|barbell row/,[3,6.5]],[/farmer|granjero/,[3,5]],
+ [/gemelo|calf/,[2.5,3.5]],[/abductor|aductor/,[2.5,3.5]],[/crunch|sit.?up|abmat|abdominal|v.?up|russian|dead bug/,[2.5,3.8]],[/plancha|plank|hollow|l.?sit/,[2.5,3.5]],
+ [/curl/,[2.5,3.5]],[/triceps|pushdown|fondos en banco/,[2.5,3.8]],[/puente|glute bridge/,[2.5,3.5]],[/press banca|bench|press de pecho|aperturas/,[2.5,3.5]],
+ [/press militar|strict press|press de hombro|shoulder press|push press/,[2.5,4.5]],[/air squat|sentadilla/,[3,5.5]],[/estira|movilidad|stretch/,[2.3,2.8]]];
+const MET_CAT={hal:[3.8,6],fue:[3.8,6],gim:[3.8,7],mon:[7,10],kb:[5.5,8],ype:[2.5,4],yes:[2.5,4.5],ypi:[3,5],ygl:[2.5,4],yho:[2.5,4],ybi:[2.5,3.5],ytr:[2.5,3.5],yco:[2.5,3.5],yca:[5,8],otr:[3.5,6]};
+function metRange(name){const s=norm(name||"");for(const [re,r] of MET_LIST)if(re.test(s))return r;const f=findEx(name);return MET_CAT[f?.c]||MET_CAT.otr}
+const metOf=(name,f)=>{const [a,b]=metRange(name);return a+(b-a)*Math.max(0,Math.min(1,f))};
+/* intensidad por estilo de bloque (0 = suave, 1 = a tope) */
+const KC_STYLE=s=>{s=norm(s||"");if(/for time|amrap|chipper|rondas por tiempo|rft|tabata|death/.test(s))return .7;if(/emom|intervalos|escalera/.test(s))return .5;
+  if(/series|rm|complex|fuerza/.test(s))return .4;if(/tecnica|activacion|cardio suave/.test(s))return .2;if(/movilidad|estira|respira/.test(s))return 0;return .5};
+const KC_METCON=s=>/for time|amrap|chipper|rondas por tiempo|rft|tabata|death|emom|intervalos|escalera/.test(norm(s||""));
+/* rondas a partir del resultado: «5 + 12», «5 rondas + 12 reps» */
+function kcRounds(r,perRound){const m=String(r||"").match(/^\s*(\d+(?:[.,]\d+)?)\s*(?:rondas?|rds?|rounds?)?\s*(?:\+\s*(\d+))?/i);if(!m)return 0;
+  const R=parseFloat(m[1].replace(",","."));if(!(R>0&&R<200))return 0;return R+(m[2]&&perRound?Number(m[2])/perRound:0)}
+const kcK=(met,bw,secs)=>met*3.5*bw*(secs/60)/200;
+function kcalCalc(w){const bw=kcalW(),gym=w.kind==="gym",casa=w.kind==="casa",ex=w.exercises||[],rpe=num(w.rpe),D=num(w.duration)||0;
+  const rf=rpe?Math.max(0,Math.min(1,(rpe-2)/7)):null,mix=d=>rf==null?d:rf*.7+d*.3;
+  const blocks=Array.isArray(w.blocks)&&w.blocks.length?w.blocks:[{k:gym?"str":"wod",s:gym?"Series":casa?"Intervalos":w.type||"",r:w.result,_all:1}];
+  const per=ex.map(()=>0),parts=[];let A=0,nRows=0;
+  blocks.forEach((b,bi)=>{const idx=ex.map((e,i)=>i).filter(i=>b._all?true:ex[i].b===bi||(ex[i].b==null&&bi===blocks.findIndex(x=>x.k==="wod")));
+    const style=b.s||"",metcon=!gym&&KC_METCON(style),base=b.k==="warm"?.15:b.k==="cool"?0:gym?.35:casa?.5:KC_STYLE(style);
+    const rows=idx.map(i=>{const e=ex[i];if(!e.name||e.fromLift&&!num(e.reps))return null;const I=kcalInfo(e.name),me=typeof myEx==="function"?myEx(e):e;let t=kcalSecs(me,I);
+      if(gym&&!num(e.time)&&!I.mps&&num(e.weight))t*=1.3;const kg=num(e.weight)||0,load=kg&&!I.mps?Math.min(.25,kg/bw*.35):0;
+      return{i,t,met:metOf(e.name,mix(base)+load),sets:num(e.sets)||1,kg,noSets:!num(e.sets)}}).filter(Boolean);
+    nRows+=rows.length;const perRound=rows.reduce((a,r)=>a+(num(ex[r.i].reps)||0),0);
+    let T=0;const st=norm(style);if(/amrap|emom|intervalos|death|escalera|tecnica|movilidad|activacion|cardio suave|estira|respira/.test(st))T=(num(b.m)||0)*60;
+    if(/for time|chipper|rondas por tiempo|rft/.test(st)){const t=parseTime(String(b.r||"").trim());T=t&&t>30?t:(num(b.m)||0)*60}if(/tabata/.test(st))T=(num(b.m)||4*Math.max(1,rows.length))*60;
+    if(b._all&&!T&&metcon&&D)T=D;
+    /* AMRAP y rondas: se multiplican las repeticiones por las rondas hechas */
+    const R=metcon&&rows.every(r=>r.noSets)?kcRounds(b.r,perRound)||(b._all?kcalRounds(w):1):1;rows.forEach(r=>{if(r.noSets)r.t*=R});
+    let W=rows.reduce((a,r)=>a+r.t,0),rest=0,restMet=KC.rest,label=b.k==="wod"?"WOD":BLK[b.k]?.t||"Bloque";
+    if(metcon&&T&&rows.length){const cont=/amrap|for time|chipper|rondas por tiempo|rft|death|escalera/.test(st);if(W>T*.9||(cont&&W>0)){const k=T*.9/W;rows.forEach(r=>r.t*=k);W=T*.9}rest=T-W;restMet=cont?KC.trans:KC.rest+.7}
+    else if(!metcon&&rows.length){rest=rows.reduce((a,r)=>a+(r.sets>1?(r.sets-1)*(r.kg/bw>.6?150:90):0),0);if(T>W+rest){rest=T-W}}
+    else if(!rows.length&&T){rest=T;restMet=b.k==="cool"?KC.cool:b.k==="warm"?KC.warm:metOf("",mix(base))}
+    let k=0;rows.forEach(r=>{const v=kcK(r.met,bw,r.t);per[r.i]+=v;k+=v});const rk=kcK(restMet,bw,rest);k+=rk;A+=W+rest;
+    if(W+rest>0)parts.push({label,style,secs:W+rest,work:W,rest,kcal:k,rows:rows.map(r=>({n:ex[r.i].name,met:r.met,secs:r.t,kcal:kcK(r.met,bw,r.t)})),restMet,restK:rk})});
+  /* resto de la sesión apuntada (cambios de material, explicaciones…) */
+  let extra=0,extraK=0;if(D>A&&A>0){extra=D-A;extraK=kcK(KC.extra,bw,extra)}
+  let kcal=parts.reduce((a,p)=>a+p.kcal,0)+extraK,lv=2,typeMet=0;
+  /* Nivel 1: sin ejercicios con datos, con la duración y el tipo */
+  if(!nRows&&D){const t=norm((w.blocks||[]).find(b=>b.k==="wod")?.s||w.type||"");const R0=gym?[3.5,6]:casa?[4,7]:/amrap|for time|chipper|tabata|rft/.test(t)?[6.5,10]:/emom|intervalos/.test(t)?[5.5,8.5]:/fuerza/.test(t)?[3.5,6]:[4.5,8];
+    typeMet=R0[0]+(R0[1]-R0[0])*(rf==null?.5:rf);kcal=kcK(typeMet,bw,D);lv=1;extra=0;extraK=0}
+  /* Nivel 3: pulsaciones medias + edad, sexo y peso (Keytel) */
+  const hr=num(w.hr),age=f2num(profile?.age),sex=profile?.sex,real=!kcalWDefault();let hrK=0,hrMiss="";
+  if(hr&&(D||A)){if(!age||!sex||!real)hrMiss=[!real?"peso":"",!age?"edad":"",!sex?"sexo":""].filter(Boolean).join(", ");
+    else{const m=sex==="hombre",perMin=(m?(-55.0969+.6309*hr+.1988*bw+.2017*age):(-20.4022+.4472*hr-.1263*bw+.074*age))/4.184;hrK=Math.max(0,perMin*(D||A)/60);if(hrK>0){kcal=hrK;lv=3}}}
+  const mg=lv===3?.12:lv===2?.2:.3;
+  return{kcal:Math.round(kcal),lo:Math.round(kcal*(1-mg)/5)*5,hi:Math.round(kcal*(1+mg)/5)*5,lv,per:per.map(Math.round),parts,extra,extraK:Math.round(extraK),typeMet,hr,hrMiss,
+    exK:Math.round(per.reduce((a,b)=>a+b,0)),restK:Math.round(kcal-per.reduce((a,b)=>a+b,0)),secs:Math.round(lv===1?D:Math.max(D,A)),bw,def:kcalWDefault(),rpe}}
+/* caché: el mismo entreno se calcula muchas veces al pintar listas y estadísticas */
+const KC_CACHE=new WeakMap();
+wodKcal=function(w){const key=JSON.stringify([w.exercises,w.blocks,w.duration,w.rpe,w.hr,w.kind,w.type,w.result,kcalW(),profile?.age,profile?.sex]);const c=KC_CACHE.get(w);if(c&&c.key===key)return c.v;
+  let v;try{v=kcalCalc(w)}catch(e){v={kcal:0,lo:0,hi:0,lv:0,per:[],parts:[],exK:0,restK:0,secs:0,bw:kcalW(),def:kcalWDefault()}}KC_CACHE.set(w,{key,v});return v};
+const KC_LV=["","Básica","Avanzada","Personalizada"];
+const kcMin=s=>s>=90?`${Math.round(s/60)} min`:`${Math.round(s)} s`;
+kcalTag=function(w){const k=wodKcal(w).kcal;return k?` · ${FIRE} ≈ ${fmtKcal(k)} kcal`:""};
+kcalHtml=function(w){const K=wodKcal(w);
+  const why=K.lv===3?`Con tus pulsaciones medias (${K.hr} ppm), tu edad, sexo y peso.`:K.lv===2?`Con cada ejercicio, sus repeticiones, cargas, rondas, descansos${K.rpe?" y tu esfuerzo":""}.`:`Con el tipo de entreno y la duración.`;
+  const up=K.lv===1?"Apunta los ejercicios para afinarlo (nivel 2).":K.lv===2?(K.hrMiss?`Para usar tus pulsaciones falta: ${K.hrMiss}.`:"¿Llevabas reloj? Añade tus pulsaciones medias (nivel 3)."):"";
+  const rows=K.parts.map(p=>`<li><div class="kcb-h"><b>${esc(p.label)}</b><span>${esc(p.style||"")}</span><em>${fmtKcal(p.kcal)} kcal</em></div>
+     ${p.rows.map(r=>`<div class="kcb-r"><span>${esc(exShort(r.n))}</span><small>MET ${String(r.met.toFixed(1)).replace(".",",")} · ${kcMin(r.secs)}</small><em>${fmtKcal(r.kcal)}</em></div>`).join("")}
+     ${p.rest>5?`<div class="kcb-r kcb-rest"><span>${p.work?"Descansos y transiciones":"Tiempo del bloque"}</span><small>MET ${String(p.restMet.toFixed(1)).replace(".",",")} · ${kcMin(p.rest)}</small><em>${fmtKcal(p.restK)}</em></div>`:""}</li>`).join("");
+  return`<div class="kc-hero kc2">${K.kcal?`<span class="kc-ic" aria-hidden="true">${tni("calorias")}</span><div class="kc2-m"><span class="eyebrow">Gasto estimado</span><b>≈ ${fmtKcal(K.kcal)} <small>kcal</small></b>
+      <span class="kc2-rg">Entre ${fmtKcal(K.lo)} y ${fmtKcal(K.hi)} kcal</span>`:`<div class="kc2-m"><span class="eyebrow">Gasto estimado</span><span class="kc2-rg">Apunta la duración o los ejercicios para calcularlo.</span>`}
+      <div class="kc2-lv" aria-label="Nivel de precisión ${K.lv} de 3">${[1,2,3].map(i=>`<i class="${i<=K.lv?"on":""}"></i>`).join("")}<span>Nivel ${K.lv||"—"} · ${KC_LV[K.lv]||"sin datos"}</span></div>
+      <span class="kc-note">${why} ${K.def?`Peso estimado: ${K.bw} kg.`:`Tu peso: ${String(K.bw).replace(".",",")} kg.`}</span></div></div>
+    <div class="kc2-act">${up?`<p class="kc2-up">${esc(up)}</p>`:""}
+      <div class="kc2-eff"><label>Esfuerzo<select id="kcRpe"><option value="">—</option>${[1,2,3,4,5,6,7,8,9,10].map(v=>`<option value="${v}"${K.rpe==v?" selected":""}>${v} · ${RPE_TXT[v]}</option>`).join("")}</select></label>
+        <label>Pulsaciones medias<input id="kcHr" class="num" inputmode="numeric" placeholder="ppm" value="${K.hr||""}"></label><button type="button" class="btn" id="kcSave">Recalcular</button></div>
+      ${K.def||K.hrMiss?`<button type="button" class="link-btn" id="kcBody">Completar mis datos (peso, edad${profile?.sex?"":" y sexo en Perfil"})</button>`:""}
+      ${K.parts.length&&K.lv>=2?`<details class="kc2-how"><summary>Cómo se calcula</summary><p class="kc2-f">kcal = MET × 3,5 × ${String(K.bw).replace(".",",")} kg × minutos ÷ 200</p><ul class="kcb">${rows}</ul>
+        ${K.extra?`<p class="kc2-f">Resto de la sesión: ${kcMin(K.extra)} a MET ${String(KC.extra).replace(".",",")} → ${fmtKcal(K.extraK)} kcal</p>`:""}${K.lv===3?`<p class="kc2-f">Nivel 3: fórmula de pulsaciones (Keytel, 2005). Con MET habrían salido ≈ ${fmtKcal(Math.round(K.parts.reduce((a,p)=>a+p.kcal,0)+K.extraK))} kcal.</p>`:""}</details>`:""}
+      <p class="kc2-warn">Los MET son valores medios de población, no medidas de tu cuerpo: tómalo como una orientación.</p></div>`};
+const RPE_TXT={1:"Muy fácil",2:"Fácil",3:"Suave",4:"Moderado",5:"Algo duro",6:"Duro",7:"Muy duro",8:"Intenso",9:"Casi al máximo",10:"Máximo"};
+/* en el detalle: guardar esfuerzo y pulsaciones sin abrir el formulario */
+{const _ow=openWod;openWod=function(id){_ow(id);try{const x=workouts.find(w=>w.id===id);if(!x)return;const b=$("#kcSave");if(!b)return;
+  b.onclick=async()=>{const rpe=num($("#kcRpe").value)||null,hr=num($("#kcHr").value)||null;if(hr&&(hr<50||hr>220)){toast("Pon unas pulsaciones entre 50 y 220");return}
+    const nw={...x};if(rpe)nw.rpe=rpe;else delete nw.rpe;if(hr)nw.hr=Math.round(hr);else delete nw.hr;b.disabled=true;
+    try{await store.save(nw);toast("Calorías recalculadas");openWod(id)}catch(e){b.disabled=false;toast("No se pudo guardar")}};
+  $("#kcBody")?.addEventListener("click",()=>openBody())}catch(e){}}}
+/* en el formulario: esfuerzo percibido y pulsaciones medias, con el cálculo en directo */
+function effBuild(){if($("#effBox"))return;const mo=$("#moreOpts");if(!mo)return;const d=document.createElement("div");d.id="effBox";d.className="eff-box";
+  d.innerHTML=`<div class="eff-h"><b>Intensidad</b><span id="effK" class="eff-k"></span></div>
+    <div class="eff-rpe" role="radiogroup" aria-label="Esfuerzo percibido de 1 a 10">${[1,2,3,4,5,6,7,8,9,10].map(v=>`<input type="radio" name="fRpe" id="fRpe${v}" value="${v}"><label for="fRpe${v}">${v}</label>`).join("")}</div>
+    <div class="eff-row"><small id="effTxt">¿Cómo de duro ha sido? (1 muy fácil – 10 máximo)</small><label class="eff-hr">Pulsaciones medias<input id="fHr" class="num" inputmode="numeric" placeholder="ppm"></label></div>`;
+  mo.before(d);d.querySelectorAll("[name=fRpe]").forEach(r=>r.addEventListener("change",()=>{$("#effTxt").textContent=`${r.value} · ${RPE_TXT[r.value]}`;effLive()}));
+  d.querySelectorAll(".eff-rpe label").forEach(l=>l.addEventListener("click",ev=>{const r=document.getElementById(l.htmlFor);if(r&&r.checked){ev.preventDefault();r.checked=false;$("#effTxt").textContent="¿Cómo de duro ha sido? (1 muy fácil – 10 máximo)";effLive()}}));
+  $("#fHr").addEventListener("input",effLive)}
+function effRead(){const r=document.querySelector("[name=fRpe]:checked"),h=num($("#fHr")?.value);return{...(r?{rpe:Number(r.value)}:{}),...(h&&h>=50&&h<=220?{hr:Math.round(h)}:{})}}
+/* lectura rápida del formulario para el cálculo en directo */
+function effDraft(){const ex=[];document.querySelectorAll("#exRows .ex-card").forEach(c=>{const name=c.querySelector(".exn").value.trim();if(!name)return;
+  const bl=c.closest(".blk"),u=c.querySelector(".exu")?.value;let reps=num(c.querySelector(".exr").value);if(u==="km"&&reps)reps=reps*1000;
+  ex.push({name,sets:num(c.querySelector(".exs").value)||null,reps:reps||null,weight:num(c.querySelector(".exw").value)||null,time:parseTime(c.querySelector(".ext").value.trim())||null,u:u==="km"?"m":u,_bl:bl})});
+  let blocks=null;if(blkOn()){const B=[...document.querySelectorAll("#exRows .blk")];blocks=B.map(b=>({k:b.dataset.k,s:b.querySelector(".blk-st").value,m:num(b.querySelector(".blk-m").value)||null,r:b.querySelector(".blk-r").value.trim()}));ex.forEach(e=>{e.b=B.indexOf(e._bl);delete e._bl})}
+  else ex.forEach(e=>delete e._bl);
+  return{exercises:ex,blocks,duration:parseTime($("#fDur").value.trim())||null,kind:formKind==="gym"?"gym":undefined,type:(document.querySelector("[name=ftype]:checked")||{}).value,result:$("#fResult").value,...effRead()}}
+let effT=0;function effLive(){clearTimeout(effT);effT=setTimeout(()=>{const k=$("#effK");if(!k)return;try{const K=kcalCalc(effDraft());k.innerHTML=K.kcal?`≈ <b>${fmtKcal(K.kcal)}</b> kcal · nivel ${K.lv}`:"";}catch(e){k.textContent=""}},250)}
+{const _of=openForm;openForm=function(w){_of(w);effBuild();document.querySelectorAll("[name=fRpe]").forEach(r=>r.checked=Number(r.value)===Number(w?.rpe));const h=$("#fHr");if(h)h.value=w?.hr||"";
+  const t=$("#effTxt");if(t)t.textContent=w?.rpe?`${w.rpe} · ${RPE_TXT[w.rpe]}`:"¿Cómo de duro ha sido? (1 muy fácil – 10 máximo)";effLive()}}
+document.addEventListener("input",ev=>{if(ev.target.closest?.("#wodForm"))effLive()});document.addEventListener("change",ev=>{if(ev.target.closest?.("#wodForm"))effLive()});
 
 </script>
 

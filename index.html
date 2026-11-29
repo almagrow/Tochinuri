@@ -20,87 +20,6 @@ html{color-scheme:light}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0;font:14px/1.5 system-ui,-apple-system,sans-serif}
 img{max-width:100%}
-
-/* v144: entreno guiado nuevo, cambiar ejercicios, práctica guiada y doble vista */
-.gs3{--gc:#F0507A;background:#fff;color:#1F2937;transition:background .35s}
-.gs3[data-ph=rest]{--gc:#10B981;background:#ECFDF5}.gs3[data-ph=prep]{--gc:#F59E0B;background:#FFFBEB}.gs3[data-ph=pause]{--gc:#9CA3AF;background:#F9FAFB}
-.gs3 .gs-bar i.ok,.gs3 .gs-bar i.on{background:var(--gc)}.gs3 .gs-bar i.on{opacity:.55}
-.gs3 .gs-ph{background:var(--gc)}
-.gs3 .gs-top{justify-content:space-between}.gs-tr{display:flex;gap:6px;align-items:center}
-.gs-ic{width:40px;height:40px;border-radius:50%;border:1px solid #E5E7EB;background:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center;padding:0}
-.gs-ic[aria-pressed=false]{opacity:.6}
-.gs3 .gs-stage{flex:1 1 auto;min-height:120px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.gs3 .gs-anim{width:100%;max-width:400px;max-height:100%}.gs3 .gs-anim .ex-anim-svg{max-height:34vh;width:100%}
-.gs3[data-ph=rest] .gs-anim{opacity:.85;transform:scale(.9)}
-.gs-hud{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:2px 6px 0}
-.gs-lbl{font-size:15px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--gc)}
-.gs-big{display:block;font-size:clamp(76px,25vw,132px);line-height:.92;font-weight:900;color:var(--gc);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.gs3[data-reps="1"] .gs-big::before{content:"×";font-size:.5em;vertical-align:.42em;margin-right:.03em;opacity:.7}
-.gs-nm{font-size:clamp(20px,5.6vw,26px);font-weight:800;line-height:1.15;color:#111827;margin-top:2px}
-.gs-sub{font-size:16px;color:#4B5563;font-weight:600}.gs-sub b{color:#111827}
-.gs3 .gs-tip{margin:6px 0 0;font-size:14px;color:#6B7280;max-width:360px;min-height:2.6em;text-align:center}
-.gs-rx{display:flex;gap:8px;margin-top:8px}.gs-rx button{border:1.5px solid #A7F3D0;background:#fff;color:#065F46;border-radius:999px;padding:9px 16px;font-weight:800;font-size:14.5px;cursor:pointer}
-.gs3 .gs-pbar i{background:var(--gc)}
-.gs-b2.gs-nx.done{background:#10B981;border-color:#10B981;color:#fff;font-size:26px;font-weight:900;width:60px;height:60px}
-.gs-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px}.gs-foot small{color:#6B7280;font-weight:600}.gs3 .gs-hurt{padding:6px 0;text-decoration:none;color:#4B5563}
-.gs-flash{position:absolute;inset:0;display:none;place-items:center;pointer-events:none;z-index:5}
-.gs-flash.on{display:grid}.gs-flash span{display:grid;place-items:center;text-align:center;color:#fff;font-weight:900}
-.gs-flash.k-num span{width:min(66vw,300px);aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--gc) 92%,transparent);font-size:min(38vw,170px);line-height:1;box-shadow:0 18px 50px rgba(0,0,0,.18)}
-.gs-flash.k-lbl span,.gs-flash.k-go span,.gs-flash.k-rest span{padding:18px 26px;border-radius:24px;font-size:clamp(30px,9.5vw,48px);line-height:1.05;text-transform:uppercase;letter-spacing:.02em;max-width:88vw;box-shadow:0 18px 50px rgba(0,0,0,.18)}
-.gs-flash.k-lbl span{background:rgba(17,24,39,.9)}.gs-flash.k-go span{background:#F0507A}.gs-flash.k-rest span{background:#10B981}
-.gs-flash.k-go span{animation:gsPop .9s cubic-bezier(.2,.9,.3,1.3) both}
-.gs-flash.on span{animation:gsPop .85s cubic-bezier(.2,.9,.3,1.25) both}
-@keyframes gsPop{0%{transform:scale(.55);opacity:0}25%{transform:scale(1.06);opacity:1}70%{transform:scale(1);opacity:1}100%{transform:scale(.96);opacity:0}}
-.gs-flash.k-lbl span,.gs-flash.k-rest span{animation-duration:1.45s}
-@media (prefers-reduced-motion:reduce){.gs-flash span{animation:none!important}}
-.gs-ask{position:absolute;inset:0;z-index:6;background:rgba(255,255,255,.97);display:grid;place-items:center;padding:20px;overflow:auto}
-.gs-askc{width:100%;max-width:380px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
-.gs-askt{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#F59E0B}.gs-askc>b{font-size:22px}
-.gs-aska{width:170px;height:150px}.gs-aska svg{width:100%;height:100%}
-.gs-askc h3{margin:4px 0 0;font-size:24px;line-height:1.2}.gs-askc p{margin:0 0 6px;color:#4B5563;font-size:15px}
-.gs-askc .btn{width:100%;min-height:52px;font-size:16px}.gs-askc .btn.ghost{background:none;border:0;color:#6B7280;min-height:40px}
-/* doble vista (de lado y de frente) */
-.an-dual{display:grid;grid-template-columns:1fr 1fr;gap:8px}.an-dual figure{margin:0;display:flex;flex-direction:column;align-items:center;min-width:0}
-.an-dual figure>div{width:100%}.an-dual figcaption{margin-top:4px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#6B7280)}
-.an-cues{margin:10px 0 0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:1.35}
-.gs3 .an-dual figcaption{color:#6B7280}
-.an-shadow{fill:rgba(17,24,39,.16)}
-/* práctica guiada */
-.tp-ov{position:fixed;inset:0;z-index:9700;background:#fff;color:#1F2937;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom));overflow:auto}
-.tp-top{display:flex;align-items:center;justify-content:space-between}.tp-ov .icon-btn{color:#1F2937}
-.tp-chip{padding:5px 14px;border-radius:999px;background:#F59E0B;color:#fff;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
-.tp-h{margin:10px 0 0;text-align:center;font-size:24px}.tp-sub{margin:4px auto 0;text-align:center;color:#6B7280;max-width:360px;font-size:14.5px}
-.tp-stage{flex:1 1 auto;min-height:200px;display:flex;align-items:center;justify-content:center}.tp-stage svg{width:100%;max-width:440px;max-height:42vh}
-.tp-line{stroke:#10B981;stroke-width:2.2;stroke-dasharray:4 3;fill:none}
-.tp-txt{font-size:7.6px;font-weight:800;fill:#111827;paint-order:stroke;stroke:#fff;stroke-width:2.6px;stroke-linejoin:round}.tp-txt.ok{fill:#047857}.tp-txt.hot{fill:#E11D48}
-.tp-arrow{stroke:#F0507A;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}.tp-arrow.hot{stroke:#E11D48}.tp-ring{fill:none;stroke:#F59E0B;stroke-width:2.2}
-.tp-card{min-height:96px;display:flex;gap:12px;align-items:flex-start;background:#FFF7ED;border:1.5px solid #FED7AA;border-radius:18px;padding:14px 16px;flex-wrap:wrap}
-.tp-n{flex:none;font-size:22px;font-weight:900;color:#EA580C;min-width:44px}.tp-card p{flex:1;margin:0;font-size:19px;line-height:1.35;font-weight:700;min-width:200px}
-.tp-errs{flex-basis:100%;margin:4px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:3px;font-size:15px;color:#7C2D12}
-.tp-dots{display:flex;justify-content:center;gap:6px;margin:12px 0 4px}.tp-dots i{width:8px;height:8px;border-radius:50%;background:#E5E7EB}.tp-dots i.ok{background:#FDBA74}.tp-dots i.on{background:#EA580C;width:22px;border-radius:9px}
-.tp-ctrl{display:flex;gap:10px;margin-top:10px}.tp-ctrl .btn{flex:1;min-height:52px;font-size:16px}
-/* Planificar: cambiar ejercicios */
-.pl-exa{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
-.pl-swap,.pl-prac{border:1.5px solid color-mix(in srgb,var(--brand) 45%,var(--line));background:color-mix(in srgb,var(--brand) 8%,var(--surface));color:var(--ink);border-radius:999px;padding:6px 12px;font-weight:800;font-size:13.5px;cursor:pointer}
-.pl-prac{border-color:#FDBA74;background:#FFF7ED;color:#9A3412}
-.pl-ex.pl-swd{box-shadow:inset 3px 0 0 var(--brand)}
-.pl-swhint{margin:4px 0 8px;font-size:13.5px;color:var(--muted)}
-.gs-start{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}.gs-start small{display:block;font-size:12.5px;font-weight:600;opacity:.88;margin-top:2px}
-.pw-ov{position:fixed;inset:0;z-index:9400;background:rgba(17,24,39,0);display:flex;align-items:flex-end;justify-content:center;transition:background .2s}
-.pw-ov.on{background:rgba(17,24,39,.45)}
-.pw-sh{width:100%;max-width:560px;max-height:84vh;overflow:auto;background:var(--surface,#fff);color:var(--ink);border-radius:22px 22px 0 0;padding:8px 16px max(18px,env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .22s ease}
-.pw-ov.on .pw-sh{transform:none}
-.pw-grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 8px}
-.pw-h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.pw-h h3{margin:2px 0;font-size:20px}.pw-h small{color:var(--muted)}
-.pw-g{margin:14px 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.pw-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.pw-l button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:16px;padding:8px 10px;cursor:pointer}
-.pw-l button:active{border-color:var(--brand)}
-.pw-th{flex:none;width:58px;height:58px;border-radius:12px;background:color-mix(in srgb,var(--brand) 8%,var(--surface));display:grid;place-items:center;overflow:hidden}.pw-th svg{width:100%;height:100%}
-.pw-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.pw-t b{font-size:15.5px}.pw-t small{color:var(--muted);font-size:12.5px}
-.pw-lv{display:flex;gap:3px;margin-top:2px}.pw-lv i{width:14px;height:5px;border-radius:9px;background:var(--line)}.pw-lv i.on{background:var(--brand)}
-.pw-go{flex:none;font-weight:800;font-size:13.5px;color:var(--brand)}
-.pw-reset{width:100%;margin-top:14px}
 </style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2980,6 +2899,150 @@ button.cd{border:0;font:inherit;font-family:var(--f-mono);cursor:pointer;padding
 .tdc-dots{display:flex;justify-content:center;gap:6px;margin-top:6px}.tdc-dots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:color-mix(in srgb,var(--ink) 22%,transparent);cursor:pointer;transition:width .2s}.tdc-dots button.on{width:22px;background:var(--brand)}
 .tne{display:inline-block;line-height:0;vertical-align:-.22em}.tne .tni{width:1.25em;height:1.25em;vertical-align:0}
 .face .tni,.feel label .tni{width:1.6em;height:1.6em}
+
+/* v144: entreno guiado nuevo, cambiar ejercicios, práctica guiada y doble vista */
+.gs3{--gc:#F0507A;background:#fff;color:#1F2937;transition:background .35s}
+.gs3[data-ph=rest]{--gc:#10B981;background:#ECFDF5}.gs3[data-ph=prep]{--gc:#F59E0B;background:#FFFBEB}.gs3[data-ph=pause]{--gc:#9CA3AF;background:#F9FAFB}
+.gs3 .gs-bar i.ok,.gs3 .gs-bar i.on{background:var(--gc)}.gs3 .gs-bar i.on{opacity:.55}
+.gs3 .gs-ph{background:var(--gc)}
+.gs3 .gs-top{justify-content:space-between}.gs-tr{display:flex;gap:6px;align-items:center}
+.gs-ic{width:40px;height:40px;border-radius:50%;border:1px solid #E5E7EB;background:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center;padding:0}
+.gs-ic[aria-pressed=false]{opacity:.6}
+.gs3 .gs-stage{flex:1 1 auto;min-height:120px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.gs3 .gs-anim{width:100%;max-width:400px;max-height:100%}.gs3 .gs-anim .ex-anim-svg{max-height:34vh;width:100%}
+.gs3[data-ph=rest] .gs-anim{opacity:.85;transform:scale(.9)}
+.gs-hud{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:2px 6px 0}
+.gs-lbl{font-size:15px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--gc)}
+.gs-big{display:block;font-size:clamp(76px,25vw,132px);line-height:.92;font-weight:900;color:var(--gc);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.gs3[data-reps="1"] .gs-big::before{content:"×";font-size:.5em;vertical-align:.42em;margin-right:.03em;opacity:.7}
+.gs-nm{font-size:clamp(20px,5.6vw,26px);font-weight:800;line-height:1.15;color:#111827;margin-top:2px}
+.gs-sub{font-size:16px;color:#4B5563;font-weight:600}.gs-sub b{color:#111827}
+.gs3 .gs-tip{margin:6px 0 0;font-size:14px;color:#6B7280;max-width:360px;min-height:2.6em;text-align:center}
+.gs-rx{display:flex;gap:8px;margin-top:8px}.gs-rx button{border:1.5px solid #A7F3D0;background:#fff;color:#065F46;border-radius:999px;padding:9px 16px;font-weight:800;font-size:14.5px;cursor:pointer}
+.gs3 .gs-pbar i{background:var(--gc)}
+.gs-b2.gs-nx.done{background:#10B981;border-color:#10B981;color:#fff;font-size:26px;font-weight:900;width:60px;height:60px}
+.gs-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px}.gs-foot small{color:#6B7280;font-weight:600}.gs3 .gs-hurt{padding:6px 0;text-decoration:none;color:#4B5563}
+.gs-flash{position:absolute;inset:0;display:none;place-items:center;pointer-events:none;z-index:5}
+.gs-flash.on{display:grid}.gs-flash span{display:grid;place-items:center;text-align:center;color:#fff;font-weight:900}
+.gs-flash.k-num span{width:min(66vw,300px);aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--gc) 92%,transparent);font-size:min(38vw,170px);line-height:1;box-shadow:0 18px 50px rgba(0,0,0,.18)}
+.gs-flash.k-lbl span,.gs-flash.k-go span,.gs-flash.k-rest span{padding:18px 26px;border-radius:24px;font-size:clamp(30px,9.5vw,48px);line-height:1.05;text-transform:uppercase;letter-spacing:.02em;max-width:88vw;box-shadow:0 18px 50px rgba(0,0,0,.18)}
+.gs-flash.k-lbl span{background:rgba(17,24,39,.9)}.gs-flash.k-go span{background:#F0507A}.gs-flash.k-rest span{background:#10B981}
+.gs-flash.k-go span{animation:gsPop .9s cubic-bezier(.2,.9,.3,1.3) both}
+.gs-flash.on span{animation:gsPop .85s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes gsPop{0%{transform:scale(.55);opacity:0}25%{transform:scale(1.06);opacity:1}70%{transform:scale(1);opacity:1}100%{transform:scale(.96);opacity:0}}
+.gs-flash.k-lbl span,.gs-flash.k-rest span{animation-duration:1.45s}
+@media (prefers-reduced-motion:reduce){.gs-flash span{animation:none!important}}
+.gs-ask{position:absolute;inset:0;z-index:6;background:rgba(255,255,255,.97);display:grid;place-items:center;padding:20px;overflow:auto}
+.gs-askc{width:100%;max-width:380px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.gs-askt{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#F59E0B}.gs-askc>b{font-size:22px}
+.gs-aska{width:170px;height:150px}.gs-aska svg{width:100%;height:100%}
+.gs-askc h3{margin:4px 0 0;font-size:24px;line-height:1.2}.gs-askc p{margin:0 0 6px;color:#4B5563;font-size:15px}
+.gs-askc .btn{width:100%;min-height:52px;font-size:16px}.gs-askc .btn.ghost{background:none;border:0;color:#6B7280;min-height:40px}
+/* doble vista (de lado y de frente) */
+.an-dual{display:grid;grid-template-columns:1fr 1fr;gap:8px}.an-dual figure{margin:0;display:flex;flex-direction:column;align-items:center;min-width:0}
+.an-dual figure>div{width:100%}.an-dual figcaption{margin-top:4px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#6B7280)}
+.an-cues{margin:10px 0 0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:1.35}
+.gs3 .an-dual figcaption{color:#6B7280}
+.an-shadow{fill:rgba(17,24,39,.16)}
+/* práctica guiada */
+.tp-ov{position:fixed;inset:0;z-index:9700;background:#fff;color:#1F2937;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom));overflow:auto}
+.tp-top{display:flex;align-items:center;justify-content:space-between}.tp-ov .icon-btn{color:#1F2937}
+.tp-chip{padding:5px 14px;border-radius:999px;background:#F59E0B;color:#fff;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.tp-h{margin:10px 0 0;text-align:center;font-size:24px}.tp-sub{margin:4px auto 0;text-align:center;color:#6B7280;max-width:360px;font-size:14.5px}
+.tp-stage{flex:1 1 auto;min-height:200px;display:flex;align-items:center;justify-content:center}.tp-stage svg{width:100%;max-width:440px;max-height:42vh}
+.tp-line{stroke:#10B981;stroke-width:2.2;stroke-dasharray:4 3;fill:none}
+.tp-txt{font-size:7.6px;font-weight:800;fill:#111827;paint-order:stroke;stroke:#fff;stroke-width:2.6px;stroke-linejoin:round}.tp-txt.ok{fill:#047857}.tp-txt.hot{fill:#E11D48}
+.tp-arrow{stroke:#F0507A;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}.tp-arrow.hot{stroke:#E11D48}.tp-ring{fill:none;stroke:#F59E0B;stroke-width:2.2}
+.tp-card{min-height:96px;display:flex;gap:12px;align-items:flex-start;background:#FFF7ED;border:1.5px solid #FED7AA;border-radius:18px;padding:14px 16px;flex-wrap:wrap}
+.tp-n{flex:none;font-size:22px;font-weight:900;color:#EA580C;min-width:44px}.tp-card p{flex:1;margin:0;font-size:19px;line-height:1.35;font-weight:700;min-width:200px}
+.tp-errs{flex-basis:100%;margin:4px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:3px;font-size:15px;color:#7C2D12}
+.tp-dots{display:flex;justify-content:center;gap:6px;margin:12px 0 4px}.tp-dots i{width:8px;height:8px;border-radius:50%;background:#E5E7EB}.tp-dots i.ok{background:#FDBA74}.tp-dots i.on{background:#EA580C;width:22px;border-radius:9px}
+.tp-ctrl{display:flex;gap:10px;margin-top:10px}.tp-ctrl .btn{flex:1;min-height:52px;font-size:16px}
+/* Planificar: cambiar ejercicios */
+.pl-exa{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.pl-swap,.pl-prac{border:1.5px solid color-mix(in srgb,var(--brand) 45%,var(--line));background:color-mix(in srgb,var(--brand) 8%,var(--surface));color:var(--ink);border-radius:999px;padding:6px 12px;font-weight:800;font-size:13.5px;cursor:pointer}
+.pl-prac{border-color:#FDBA74;background:#FFF7ED;color:#9A3412}
+.pl-ex.pl-swd{box-shadow:inset 3px 0 0 var(--brand)}
+.pl-swhint{margin:4px 0 8px;font-size:13.5px;color:var(--muted)}
+.gs-start{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}.gs-start small{display:block;font-size:12.5px;font-weight:600;opacity:.88;margin-top:2px}
+.pw-ov{position:fixed;inset:0;z-index:9400;background:rgba(17,24,39,0);display:flex;align-items:flex-end;justify-content:center;transition:background .2s}
+.pw-ov.on{background:rgba(17,24,39,.45)}
+.pw-sh{width:100%;max-width:560px;max-height:84vh;overflow:auto;background:var(--surface,#fff);color:var(--ink);border-radius:22px 22px 0 0;padding:8px 16px max(18px,env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .22s ease}
+.pw-ov.on .pw-sh{transform:none}
+.pw-grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 8px}
+.pw-h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.pw-h h3{margin:2px 0;font-size:20px}.pw-h small{color:var(--muted)}
+.pw-g{margin:14px 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pw-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.pw-l button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:16px;padding:8px 10px;cursor:pointer}
+.pw-l button:active{border-color:var(--brand)}
+.pw-th{flex:none;width:58px;height:58px;border-radius:12px;background:color-mix(in srgb,var(--brand) 8%,var(--surface));display:grid;place-items:center;overflow:hidden}.pw-th svg{width:100%;height:100%}
+.pw-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.pw-t b{font-size:15.5px}.pw-t small{color:var(--muted);font-size:12.5px}
+.pw-lv{display:flex;gap:3px;margin-top:2px}.pw-lv i{width:14px;height:5px;border-radius:9px;background:var(--line)}.pw-lv i.on{background:var(--brand)}
+.pw-go{flex:none;font-weight:800;font-size:13.5px;color:var(--brand)}
+.pw-reset{width:100%;margin-top:14px}
+
+/* v145: bloques del registro, casillas por tipo, monigotes realistas y letra más limpia */
+.has-blk .blk-old,.has-blk .fmt-row{display:none!important}
+#exRows .blk{border:1.5px solid var(--line);border-radius:18px;background:var(--surface);overflow:hidden;margin:0 0 10px;--bc:var(--brand)}
+#exRows .blk[open]{border-color:color-mix(in srgb,var(--bc) 45%,var(--line));box-shadow:0 6px 18px color-mix(in srgb,var(--bc) 10%,transparent)}
+.blk>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.blk>summary::-webkit-details-marker{display:none}
+.blk-ic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--bc) 14%,var(--surface));color:var(--bc)}.blk-ic svg{width:22px;height:22px}
+.blk-h{flex:1;min-width:0;display:flex;flex-direction:column}.blk-h b{font-size:17px;line-height:1.2}.blk-s{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blk-chev{width:10px;height:10px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px;transition:transform .2s}.blk[open] .blk-chev{transform:rotate(-135deg);margin-bottom:-4px}
+.blk-del{border:0;background:none;color:var(--muted);font-size:22px;line-height:1;padding:2px 6px;cursor:pointer}
+.blk-body{padding:0 14px 14px;display:flex;flex-direction:column;gap:10px}
+.blk-row{display:flex;gap:10px}.blk-row>*{flex:1;min-width:0}.blk-mf{flex:0 0 108px}
+.blk-f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}
+.blk-f select,.blk-f input{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;font-weight:600;padding:8px 12px}
+.blk-f select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 12px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:30px}
+.blk-help{margin:-4px 0 0;font-size:13.5px;color:var(--muted)}
+.blk-ex{display:flex;flex-direction:column;gap:10px}.blk-ex:empty{display:none}
+.blk-add{align-self:flex-start}.blk-res{padding-top:4px;border-top:1px dashed var(--line)}
+.blk-addw{width:100%;margin:0 0 10px;border-style:dashed}
+.blk .lift-btn{align-self:flex-start}
+/* casillas según el tipo */
+.ex-card .exu{width:100%;border:0;background:none;color:var(--muted);font:inherit;font-size:12.5px;font-weight:700;text-align:center;text-align-last:center;padding:0;margin-bottom:4px;appearance:none;-webkit-appearance:none;text-decoration:underline dotted}
+.ex-card .f-pct small{display:block;text-align:center;font-size:11px;color:var(--muted);margin-top:3px}
+.ex-card.k-halt{box-shadow:inset 3px 0 0 #6366F1}.ex-card.k-card{box-shadow:inset 3px 0 0 #0EA5E9}.ex-card.k-gim{box-shadow:inset 3px 0 0 #F0507A}
+/* detalle por bloques */
+.wb-box{display:flex;flex-direction:column;gap:6px}
+.wb-h{display:flex;align-items:center;gap:10px;margin-top:8px;padding:8px 10px;border-radius:14px;background:color-mix(in srgb,var(--bc) 10%,var(--surface))}
+.wb-h:first-child{margin-top:0}.wb-ic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--surface);color:var(--bc)}.wb-ic svg{width:18px;height:18px}
+.wb-h>div{flex:1;display:flex;flex-direction:column}.wb-h b{font-size:15.5px}.wb-h small{color:var(--muted);font-size:12.5px}
+.wb-r{font-weight:800;font-size:16px;color:var(--bc)}.wb-note{margin:0;color:var(--muted);font-size:13px}
+.wb-big{display:inline-flex;flex-direction:column;margin-right:18px}.wb-big small{font-size:12px;color:var(--muted);font-weight:700}
+/* monigotes realistas (estilo ilustración) */
+.an-flat-scope{--fl-hair:#5A3A24}
+.an-flat-scope .an-sil{fill:url(#tnSk)}
+.an-flat-scope .an-fem .an-pt-th,.an-flat-scope .an-fem .an-pt-sn{fill:url(#tnSk)}
+.an-flat-scope .an-pt-to,.an-flat-scope .an-fem .an-topw,.an-flat-scope .an-fig:not(.an-fem) .an-pt-to{fill:url(#tnSh)}
+.an-flat-scope .an-slv{fill:url(#tnSh)}
+.an-flat-scope .an-brief,.an-flat-scope .an-sht,.an-flat-scope .an-fem .an-brief,.an-flat-scope .an-fig:not(.an-fem) .an-brief{fill:url(#tnSo);opacity:1}
+.an-flat-scope .an-fig:not(.an-fem) .an-pt-th{fill:url(#tnSk)}
+.an-flat-scope .an-sock{fill:#F8FAFC;stroke:#D9DEE6;stroke-width:.5}
+.an-flat-scope .an-foot{fill:url(#tnShoe);stroke:#B8C2CF;stroke-width:.7}
+.an-flat-scope .an-hair{fill:url(#tnHa)}
+.an-flat-scope .an-bk{filter:brightness(.86) saturate(.95)}
+.an-slv,.an-sht,.an-sock{fill:none}
+.an-flat-scope .an-sil,.an-flat-scope .an-slv,.an-flat-scope .an-sht{stroke:rgba(80,45,30,.18);stroke-width:.45}
+.an-flat-scope .an-plate{fill:#1F2328}.an-flat-scope .an-hub{fill:#4B5058}
+.an-shadow{fill:rgba(17,24,39,.14)}
+/* letra más limpia en las pantallas a pantalla completa */
+.gs3,.tp-ov{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,sans-serif;letter-spacing:-.01em}
+.gs3 .gs-big{font-family:inherit;font-weight:800;letter-spacing:-.04em}
+.gs3 .gs-lbl{font-weight:800;letter-spacing:.1em}
+.gs3 .gs-nm{font-weight:700}
+.gs-cnt{font-weight:700;font-size:15px;color:#6B7280}
+.gs3 .gs-foot{justify-content:center}
+/* infografía: claves en tarjetas de color, como en la captura */
+.an-cues{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.an-cues li{padding:10px 12px;border-radius:14px;background:#EAF2FD;color:#0B1F4D;font-weight:800;font-size:14px;line-height:1.25}
+.an-cues li:nth-child(even){background:#FDECEA}
+.tp-card{background:#EAF2FD;border:0}.tp-card p{color:#0B1F4D;font-weight:800;font-size:22px;line-height:1.2}.tp-n{color:#2563EB}
+.tp-h{font-size:28px;font-weight:900;letter-spacing:-.02em;color:#0B1F4D}
+.tp-errs{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px;color:#0B1F4D}
+.tp-errs li{padding:7px 11px;border-radius:12px;background:#fff;font-weight:700;font-size:14px}
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.97.0"></script>
@@ -4473,7 +4536,7 @@ $("#wodForm").addEventListener("submit",async ev=>{
     if(!name&&!sets&&!reps&&!wt&&!tt&&!nt&&!feel)return;
     const share=$("#fPair").checked?Number(c.querySelector(".share-r").value):null;
     const grip=c.querySelector(".grip-wrap")?.hidden?[]:[...c.querySelectorAll('.grip-c[aria-pressed="true"]')].map(b=>b.textContent);
-    exercises.push({...(grip.length?{grip}:{}),name,sets:sets?Number(sets)||sets:null,reps:reps?Number(reps)||reps:null,weight:wt?Number(wt)||wt:null,time:ts,notes:nt,feel,period:!!period,share,...(c.dataset.ss==="1"?{ss:true}:{}),...(typeof readSetList==="function"?readSetList(c):{})});
+    exercises.push({...(grip.length?{grip}:{}),name,sets:sets?Number(sets)||sets:null,reps:reps?Number(reps)||reps:null,weight:wt?Number(wt)||wt:null,time:ts,notes:nt,feel,period:!!period,share,...(c.closest(".blk")&&c.closest(".blk").dataset.b!==""?{b:Number(c.closest(".blk").dataset.b)}:{}),...(c.dataset.u?{u:c.dataset.u}:{}),...(c.querySelector(".expct")?.value.trim()?{pct:num(c.querySelector(".expct").value)}:{}),...(c.dataset.ss==="1"?{ss:true}:{}),...(typeof readSetList==="function"?readSetList(c):{})});
   });
   if(bad)return err(`El tiempo de ${bad} debe tener el formato m:ss.`);
   const lifts=readLifts();if(lifts.some(l=>!l.parts.length))return err("Elige al menos un ejercicio en la cabecera del complex.");
@@ -4481,7 +4544,7 @@ $("#wodForm").addEventListener("submit",async ev=>{
   const old=workouts.find(w=>w.id===editingId);
   const gym=formKind==="gym";
   const w={id:editingId||newId(),date,name:$("#fName").value.trim(),type:gym?"Gym":(document.querySelector("[name=ftype]:checked")||{}).value||"Otro",
-    result:gym?"":$("#fResult").value.trim(),duration:durS,notes:$("#fNotes").value.trim(),exercises,photo:formPhoto||null,level:gym?null:getLevel(),pains:readPains(),...(typeof readSE==="function"?readSE():{}),pair:!gym&&$("#fPair").checked?{name:$("#fPairName").value.trim()||null}:null,createdAt:old?.createdAt||Date.now()};
+    result:gym?"":$("#fResult").value.trim(),duration:durS,notes:$("#fNotes").value.trim(),exercises,photo:formPhoto||null,level:gym?null:getLevel(),pains:readPains(),...(typeof readSE==="function"?readSE():{}),...(!gym&&typeof blkRead==="function"?blkRead():{}),pair:!gym&&$("#fPair").checked?{name:$("#fPairName").value.trim()||null}:null,createdAt:old?.createdAt||Date.now()};
   if(gym)w.kind="gym";else if(old?.kind==="casa")w.kind="casa";
   if(lifts.length)w.lifts=lifts;
   if(!store)return err("Tus datos aún se están cargando. Espera un momento y vuelve a guardar.");
@@ -5499,7 +5562,7 @@ function buildPerson(svg,front,fem,work){const NS="http://www.w3.org/2000/svg",V
     for(const k in def.mu||{}){const lv=lvOf(k);o.mu.push([pa(G,"an-mu"+(lv?" on":""),`fill:var(--mu${lv})`),def.mu[k]])}
     for(const k in def.fib||{})for(const L of def.fib[k])o.fib.push([pa(G,"an-fib"),L]);
     for(const [cls,pts] of extra||[])o.extra.push([pa(G,cls),pts]);return o}
-  const limb=(par,arm)=>arm?{u:part(par,V.ua,null,null,"ua"),l:part(par,V.fa,null,null,"fa"),h:pa(par,"an-sil an-hand")}:{u:part(par,V.th,fem?V.thW.sil:null,[["an-brief",front?[[-.12,6],[.13,9],[.17,0],[.13,-7],[-.02,-7.4]]:[[-.06,7.8],[.14,8.7],[.17,0],[.15,-7.2],[.02,-7.6]]]],"th"),l:part(par,V.sn,null,null,"sn"),f:pa(par,"an-sil an-foot")};
+  const limb=(par,arm)=>arm?{u:part(par,V.ua,null,V.ua.slv?[["an-slv",V.ua.slv]]:null,"ua"),l:part(par,V.fa,null,null,"fa"),h:pa(par,"an-sil an-hand")}:{u:part(par,V.th,fem?V.thW.sil:null,[["an-brief",front?[[-.12,6],[.13,9],[.17,0],[.13,-7],[-.02,-7.4]]:[[-.06,7.8],[.14,8.7],[.17,0],[.15,-7.2],[.02,-7.6]]],...(V.th.sht?[["an-sht",V.th.sht]]:[])],"th"),l:part(par,V.sn,null,V.sn.sock?[["an-sock",V.sn.sock]]:null,"sn"),f:pa(par,"an-sil an-foot")};
   const P={};const T=fem?V.toW:null;
   const torsoPart=par=>part(par,V.to,T?T.sil:null,[["an-brief",T?T.brief:V.to.brief],...(T?[["an-topw",T.top]]:[])],"to");
   const neckHead=par=>({neck:pa(par,"an-sil an-pt-neck"),hair:fem?pa(par,"an-hair"):null,head:pa(par,"an-sil an-headp"),ear:front?null:pa(par,"an-sil an-ear"),cap:pa(par,"an-hair")});
@@ -5539,7 +5602,7 @@ function buildPerson(svg,front,fem,work){const NS="http://www.w3.org/2000/svg",V
       nh.head.setAttribute("d",smoothD([[9.6,-1.6],[8.2,4.6],[4,8],[.2,8.4],[-1.4,9.6],[-3.4,8.2],[-6.4,7.6],[-9,4.6],[-9.4,.4],[-7.2,-3.2],[-6,-7.8],[-1,-9.4],[5,-8.4]].map(H),true));
       nh.ear.setAttribute("d",smoothD([[1.6,-1.2],[.6,.6],[-2.6,.2],[-3.4,-1.8],[-1,-3]].map(H),true));
       nh.cap.setAttribute("d",smoothD([[10,-1.6],[8.8,4.4],[5.6,6.6],[6.2,3],[4.6,-.6],[3.4,-4],[-2,-8.4],[-6.8,-8.8],[-2,-10],[5.4,-9]].map(H),true));
-      if(nh.hair)nh.hair.setAttribute("d",smoothD([[3.4,-7.8],[2.6,-12.4],[-3,-15.6],[-10.6,-14.6],[-7.4,-12.6],[-3.6,-11.4],[-1.4,-8.6]].map(H),true))}
+      if(nh.hair)nh.hair.setAttribute("d",smoothD([[5,-7.4],[4,-11.6],[0,-14.6],[-6,-16],[-14,-15.4],[-20,-13.2],[-14,-12.4],[-7,-11.6],[-2,-9.4]].map(H),true))}
   }}}
 
 function mountAnim(box,ex){
@@ -10566,11 +10629,11 @@ const GS_HINGE=/rumano|romanian|\brdl\b|piernas rigidas/;
 const gsIsHinge=x=>!!x&&!x.wu&&GS_HINGE.test(norm((x.ex||"")+" "+(x.n||"")));
 /* consejos de técnica que van rotando durante el ejercicio */
 const TECH_CUES={
-  goblet:["Pies algo más abiertos que la cadera, puntas un poco hacia fuera","Mancuerna vertical pegada al pecho, sujeta por el disco de arriba","Codos hacia abajo, por dentro de las rodillas","Pecho alto y espalda recta: no te encorves","Baja con las rodillas abiertas hacia las puntas y los talones en el suelo","Sube empujando el suelo y aprieta los glúteos"],
-  squat:["Pies a la anchura de los hombros, puntas un poco hacia fuera","Cadera atrás y abajo, como para sentarte","Rodillas en la línea de los pies, sin juntarse","Talones apoyados y pecho alto","Sube empujando el suelo"],
-  jumpsquat:["Baja a media sentadilla con los brazos atrás","Explota hacia arriba y lanza los brazos","Aterriza suave sobre la punta de los pies","Amortigua bajando de nuevo a la sentadilla"],
-  rdl:["Rodillas un poco flojas, sin bloquear","Cadera atrás, como para cerrar una puerta con el culo","Peso rozando las piernas","Espalda recta todo el rato","Sube apretando los glúteos"],
-  stepup:["Todo el pie apoyado arriba","Empuja con la pierna de arriba","Baja despacio","Haz las de una pierna y cambia"]};
+  goblet:["Pies algo abiertos","Mancuerna pegada al pecho","Codos dentro de las rodillas","Espalda recta","Rodillas hacia fuera","Talones en el suelo"],
+  squat:["Pies a la anchura de hombros","Cadera atrás y abajo","Rodillas hacia fuera","Talones en el suelo"],
+  jumpsquat:["Baja con brazos atrás","Salta lanzando los brazos","Aterriza suave","Amortigua bajando"],
+  rdl:["Rodillas ligeramente flexionadas","Cadera atrás","Carga pegada a las piernas","Espalda recta"],
+  stepup:["Todo el pie arriba","Empuja con la pierna de arriba","Baja despacio"]};
 
 /* ---- Animaciones: sentadilla con salto que despega de verdad, y vistas de frente ---- */
 PAT.jumpsquat={shadow:1,ms:300,soft:.85,vb:"0 -48 200 192",f:[
@@ -10611,11 +10674,11 @@ function gsAnnounceStart(x){const r=gsRepsTxt(x);gsFlash("¡Ya!","go");gvSay(`¡
 gsDur=function(){return GS.ph==="prep"?(GS.prepS||6):GS.ph==="work"?gsCur().work:gsCur().rest};
 gsSet=function(ph){GS.ph=ph;GS.end=Date.now()+gsDur()*1000;GS.left=0;GS.lastBeep=-1;GS.half=false;GS.tipI=0;GS.tipT=Date.now();gsPaint(true);gsMaybePractice()};
 gsGo=function(d){if(!GS||GS.done)return;const j=GS.i+d;if(j<0)return;if(j>=GS.items.length)return gsFinish();GS.i=j;GS.paused=false;GS.prepS=5;gvStop();gsSet("prep");
-  const x=gsCur();gsFlash("Siguiente ejercicio","lbl");gvSay(`Siguiente ejercicio: ${x.n.replace(/ · serie.*$/,"")}`)};
+  const x=gsCur();gvSay(`Siguiente ejercicio: ${x.n.replace(/ · serie.*$/,"")}`)};
 /* termina el ejercicio actual (botón «Hecho» en los de repeticiones) */
 function gsDone(){if(!GS||GS.done||GS.ph!=="work")return gsGo(1);GS.worked+=Math.max(0,Math.round(gsCur().work-(GS.end-Date.now())/1000));gsAfterWork()}
 function gsAfterWork(){wuVib([60,40,60]);if(GS.i>=GS.items.length-1)return gsFinish();const x=gsCur(),nx=gsNext();
-  if(x.rest>0){wuTone(520,.3,.22);gsSet("rest");gsFlash("Descanso","rest");gvSay(`Descanso. Siguiente ejercicio: ${nx.n.replace(/ · serie.*$/,"")}${nx.reps?", "+gsRepsTxt(nx):""}`)}
+  if(x.rest>0){wuTone(520,.3,.22);gsSet("rest");gvSay(`Descanso. Siguiente ejercicio: ${nx.n.replace(/ · serie.*$/,"")}${nx.reps?", "+gsRepsTxt(nx):""}`)}
   else{GS.i++;wuTone(1320,.25,.3);gsSet("work");gsAnnounceStart(gsCur())}}
 gsTick=function(){if(!GS||GS.paused||GS.done||GS.hold)return;const rem=GS.end-Date.now(),s=Math.ceil(rem/1000),x=gsCur();
   if(s<=3&&s>=1&&s!==GS.lastBeep){GS.lastBeep=s;gsFlash(String(s),"num");if(gvOn()&&GV.ok)gvSay(String(s),{rate:1.1});else wuTone(880,.08,.18)}
@@ -10629,16 +10692,16 @@ const gsHoldOn=()=>{if(!GS)return;if(!GS.paused){GS.left=Math.max(0,GS.end-Date.
 const gsHoldOff=()=>{if(!GS)return;if(GS.autoP){GS.end=Date.now()+GS.left;GS.paused=false;GS.autoP=false}gsPaint(true)};
 gsBuild=function(){let o=$("#gsOv");if(o)o.remove();o=document.createElement("div");o.id="gsOv";o.className="gs-ov gs2 gs3 an-flat-scope";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","Entreno guiado");
   o.innerHTML=`<div class="gs-bar" id="gsBar"></div>
-    <div class="gs-top"><button type="button" class="icon-btn" id="gsX" aria-label="Salir del entreno">✕</button><span class="gs-ph" id="gsPh"></span>
+    <div class="gs-top"><button type="button" class="icon-btn" id="gsX" aria-label="Salir del entreno">✕</button><span class="gs-ph" id="gsPh" hidden></span><small class="gs-cnt" id="gsCount"></small>
       <div class="gs-tr"><button type="button" class="gs-ic" id="gsVo" aria-pressed="true" aria-label="Voz"></button><button type="button" class="gs-nj" id="gsNj" aria-pressed="false">Sin saltos</button></div></div>
     <div class="gs-stage"><div class="gs-anim" id="gsAnim"></div></div>
-    <div class="gs-hud" id="gsHud"><small class="gs-lbl" id="gsLbl"></small><b class="gs-big mono" id="gsBig" role="timer" aria-live="off"></b>
+    <div class="gs-hud" id="gsHud"><small class="gs-lbl" id="gsLbl"></small><b class="gs-big" id="gsBig" role="timer" aria-live="off"></b>
       <span class="gs-nm" id="gsName"></span><span class="gs-sub" id="gsSub"></span><p class="gs-tip" id="gsTip"></p>
       <div class="gs-rx" id="gsRx" hidden><button type="button" data-rx="add">+20 s</button><button type="button" data-rx="skip">Saltar descanso ›</button></div></div>
     <div class="gs-ctrl2"><button type="button" class="gs-b2" id="gsPrev" aria-label="Ejercicio anterior">⏮</button>
       <button type="button" class="gs-pbar" id="gsPause" aria-label="Pausa"><i id="gsFill"></i><span id="gsPl">⏸ Pausa</span></button>
       <button type="button" class="gs-b2 gs-nx" id="gsNext" aria-label="Siguiente ejercicio">⏭</button></div>
-    <div class="gs-foot"><small id="gsCount"></small><button type="button" class="gs-hurt" id="gsHurt">⇄ Cambiar ejercicio</button></div>
+    <div class="gs-foot"><button type="button" class="gs-hurt" id="gsHurt">⇄ Cambiar ejercicio</button></div>
     <div class="gs-flash" id="gsFlash" aria-hidden="true"></div>`;
   document.body.appendChild(o);document.documentElement.classList.add("gs-lock");
   $("#gsX").onclick=()=>{if(GS&&!GS.done&&!confirmLeave())return;gvStop();gsClose()};
@@ -10652,10 +10715,10 @@ gsPaint=function(full){if(!GS)return;const o=$("#gsOv");if(!o||!$("#gsBig"))retu
   o.dataset.ph=GS.paused?"pause":GS.ph;o.dataset.reps=work&&x.reps?"1":"";
   $("#gsBar").innerHTML=GS.items.map((_,i)=>`<i class="${i<GS.i?"ok":i===GS.i?"on":""}"></i>`).join("");
   $("#gsPh").textContent=GS.paused?"En pausa":prep?"Prepárate":rest?"Descanso":"¡Vamos!";
-  $("#gsCount").textContent=`Ejercicio ${Math.min(GS.items.length,GS.i+(rest?2:1))} de ${GS.items.length}`;
+  $("#gsCount").textContent=`${Math.min(GS.items.length,GS.i+(rest?2:1))} / ${GS.items.length}`;
   const nm=show.n.replace(/ · serie.*$/,""),setT=show.setT?`${show.setL||"Serie"} ${show.setN} de ${show.setT}`:"";
   if(work&&x.reps){$("#gsLbl").textContent=x.side?`Repeticiones por ${gsSideWord(x.ex||x.n)}`:"Repeticiones";$("#gsBig").textContent=String(x.reps);$("#gsSub").textContent=`${setT?setT+" · ":""}⏱ ${gsMMSS(s)}`}
-  else if(work){$("#gsLbl").textContent=x.side?`Tiempo · cambia de ${gsSideWord(x.ex||x.n)} a mitad`:"Tiempo";$("#gsBig").textContent=gsMMSS(s);$("#gsSub").textContent=setT}
+  else if(work){$("#gsLbl").textContent="Tiempo";$("#gsBig").textContent=gsMMSS(s);$("#gsSub").textContent=setT}
   else if(rest){$("#gsLbl").textContent="Descanso";$("#gsBig").textContent=gsMMSS(s);$("#gsSub").innerHTML=`Siguiente: <b>${esc(nm)}</b>${show.reps?` · ${esc(gsRepsTxt(show))}`:` · ${show.work} s`}`}
   else{$("#gsLbl").textContent="Siguiente ejercicio";$("#gsBig").textContent=String(s);$("#gsSub").textContent=[setT,show.reps?gsRepsTxt(show):`${show.work} s`].filter(Boolean).join(" · ")}
   $("#gsName").textContent=rest?"":nm;$("#gsName").hidden=rest;
@@ -10686,7 +10749,7 @@ gsSwap=function(){if(!GS||GS.done)return;const x=gsCur(),b=x.key&&GS_EX[x.key];l
 {const _gs=gsStart;gsStart=function(title,items,meta){if(!items?.length)return;
   const L=items.map(x=>{const y={...x};if(y.ex&&!y.reps&&/^\d+ repeticiones$/.test(y.tip||"")){y.reps=Number(y.tip.split(" ")[0]);y.tip=null}if(y.reps&&y.side==null)y.side=gsIsSide(y.ex)||gsIsSide(y.n);return y});
   _gs(title,L,meta);if(!GS)return;GS.prepS=8;GS.end=Date.now()+8000;GS.pracAsked={};GS.tipT=Date.now();
-  const first=gsCur();gvSay(`Prepárate. Primer ejercicio: ${first.n.replace(/ · serie.*$/,"")}${first.reps?", "+gsRepsTxt(first):""}`,{force:false});gsFlash("Siguiente ejercicio","lbl");gsPaint(true);
+  const first=gsCur();gvSay(`Prepárate. Primer ejercicio: ${first.n.replace(/ · serie.*$/,"")}${first.reps?", "+gsRepsTxt(first):""}`,{force:false});gsPaint(true);
   const hinge=GS.items.findIndex(gsIsHinge);if(hinge>=0)gsAskPractice(GS.items[hinge],true)}}
 {const _f=gsFinish;gsFinish=function(){gvStop();const g=GS;_f();if(g)setTimeout(()=>gvSay("¡Entreno completado! Muy bien hecho."),250)}}
 {const _c=gsClose;gsClose=function(){gvStop();$("#tpOv")?.remove();_c()}}
@@ -10696,23 +10759,23 @@ function gsMaybePractice(){if(!GS||GS.done||!GS.pracAsked)return;const up=GS.ph=
 function gsAskPractice(x,atStart){if(!GS)return;gsHoldOn();const o=$("#gsOv");if(!o)return;$("#gsAsk")?.remove();
   const d=document.createElement("div");d.id="gsAsk";d.className="gs-ask";d.setAttribute("role","alertdialog");d.setAttribute("aria-label","Practicar el ejercicio");
   const nm=x.n.replace(/ · serie.*$/,"");
-  d.innerHTML=`<div class="gs-askc"><span class="gs-askt">${atStart?"En este entreno hay":"Ahora viene"}</span><b>${esc(nm)}</b><div class="gs-aska" data-art="rdl"></div>
-    <h3>¿Quieres que lo practiquemos juntas antes?</h3><p>Es un ejercicio con técnica delicada. En 1 minuto lo hacemos despacio, paso a paso y con indicaciones.</p>
-    <button type="button" class="btn primary" data-ask="yes">Sí, vamos a practicar</button>${atStart?`<button type="button" class="btn" data-ask="later">Cuando llegue al ejercicio</button>`:""}<button type="button" class="btn ghost" data-ask="no">No, ya sé hacerlo</button></div>`;
+  d.innerHTML=`<div class="gs-askc"><span class="gs-askt">${atStart?"Hoy toca":"Ahora viene"}</span><b>${esc(nm)}</b><div class="gs-aska" data-art="rdl"></div>
+    <h3>¿Lo practicamos juntas antes?</h3><p>1 minuto, despacio y paso a paso.</p>
+    <button type="button" class="btn primary" data-ask="yes">Sí, practicar</button>${atStart?`<button type="button" class="btn" data-ask="later">Cuando llegue</button>`:""}<button type="button" class="btn ghost" data-ask="no">Ya sé hacerlo</button></div>`;
   o.appendChild(d);try{d.querySelector("[data-art]").appendChild(poseSVG("rdl|1"))}catch(e){}d.querySelector(".btn.primary").focus();
-  gvSay(`${atStart?"En este entreno hay":"Ahora viene"} ${nm}. ¿Quieres que lo practiquemos juntas antes?`);
+  gvSay(`${atStart?"Hoy toca":"Ahora viene"} ${nm}. ¿Lo practicamos juntas antes?`);
   d.querySelectorAll("[data-ask]").forEach(b=>b.onclick=()=>{const k=b.dataset.ask;d.remove();
     if(k==="yes"){GS.pracAsked.done=true;tpOpen(x.ex||x.n,()=>{gsHoldOff();gvSay("Genial. Seguimos con el entreno.")})}
     else{if(k==="no")GS.pracAsked.no=true;gsHoldOff()}})}
 /* Práctica lenta y guiada: animación controlada paso a paso, con guías dibujadas y voz */
 const TP_RDL={frames:[H2(HANG),H2(HANG,{hip:[98,78],t:6}),H2(HANG,{hip:[88,80],t:42,hf:["s",-12,40],hb:["s",-12,40]}),H2(HANG,{hip:[82,82],t:72,hf:["s",-8,40],hb:["s",-8,40]})],
-  steps:[{u:0,g:"",t:"De pie, pies a la anchura de la cadera y las mancuernas delante de los muslos."},
-    {u:1,g:"knee",t:"Afloja un poco las rodillas, sin bloquearlas, y lleva los hombros atrás."},
-    {u:2,g:"hip back",t:"Empuja la cadera hacia atrás, como si quisieras cerrar una puerta con el culo."},
-    {u:3,g:"back bar",t:"Baja las mancuernas rozando las piernas. La espalda, siempre recta."},
-    {u:3,g:"ham back",t:"Para cuando notes tirantez detrás de los muslos, más o menos a media tibia."},
-    {u:0,g:"up",t:"Sube apretando los glúteos y llevando la cadera hacia delante."}],
-  errs:["No redondees la espalda","No lo conviertas en una sentadilla: las rodillas casi no se doblan","No bajes más de lo que aguantas con la espalda recta","El peso siempre pegado a las piernas"]};
+  steps:[{u:0,g:"",t:"Pies a la anchura de la cadera",v:"De pie, con los pies a la anchura de la cadera y las mancuernas delante de los muslos."},
+    {u:1,g:"knee",t:"Rodillas ligeramente flexionadas",v:"Afloja un poco las rodillas y lleva los hombros atrás."},
+    {u:2,g:"hip back",t:"Cadera atrás",v:"Empuja la cadera hacia atrás, como si cerraras una puerta con el culo."},
+    {u:3,g:"back bar",t:"Carga pegada a las piernas",v:"Baja las mancuernas rozando las piernas, con la espalda recta."},
+    {u:3,g:"ham back",t:"Para al notar tirantez",v:"Para cuando notes tirantez detrás de los muslos."},
+    {u:0,g:"up",t:"Sube apretando glúteos",v:"Sube apretando los glúteos y lleva la cadera hacia delante."}],
+  errs:["Espalda recta","No es una sentadilla","Baja solo lo que controles","Peso pegado a las piernas"]};
 function poseStage(box,frames,exName,eq){const NS="http://www.w3.org/2000/svg",svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox","0 -10 200 154");svg.setAttribute("class","ex-anim-svg tp-svg");svg.setAttribute("role","img");svg.setAttribute("aria-label","Práctica: "+exName);
   const mk=(t,a,par)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(par||svg).appendChild(e);return e};
   mk("line",{x1:8,y1:AN.G+4,x2:192,y2:AN.G+4,class:"an-ground"});let work=null;try{work=musclesOf(exName)}catch(e){}
@@ -10735,8 +10798,8 @@ function poseStage(box,frames,exName,eq){const NS="http://www.w3.org/2000/svg",s
   return{go,guide:g=>{G=g||"";draw(cur)},stop:()=>cancelAnimationFrame(raf)}}
 function tpOpen(exName,onDone){document.getElementById("tpOv")?.remove();const T=TP_RDL,nm=String(exName||"Peso muerto rumano").replace(/ · serie.*$/,""),eq=/mochila|sin peso/i.test(nm)?"":"db";
   const o=document.createElement("div");o.id="tpOv";o.className="tp-ov an-flat-scope";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","Practicar "+nm);
-  o.innerHTML=`<div class="tp-top"><button type="button" class="icon-btn" id="tpX" aria-label="Cerrar la práctica">✕</button><span class="tp-chip">Práctica guiada</span><button type="button" class="gs-ic" id="tpVo"></button></div>
-    <h2 class="tp-h">${esc(nm)}</h2><p class="tp-sub" id="tpSub">Despacio y sin peso (o con muy poco). Sigue mis indicaciones.</p>
+  o.innerHTML=`<div class="tp-top"><button type="button" class="icon-btn" id="tpX" aria-label="Cerrar la práctica">✕</button><span class="tp-chip">Práctica</span><button type="button" class="gs-ic" id="tpVo"></button></div>
+    <h2 class="tp-h">${esc(nm)}</h2><p class="tp-sub" id="tpSub">Despacio y sin peso.</p>
     <div class="tp-stage" id="tpStage"></div>
     <div class="tp-card" id="tpCard" aria-live="polite"><span class="tp-n mono" id="tpN"></span><p id="tpT"></p></div>
     <div class="tp-dots" id="tpDots">${T.steps.map(()=>"<i></i>").join("")}</div>
@@ -10750,21 +10813,21 @@ function tpOpen(exName,onDone){document.getElementById("tpOv")?.remove();const T
   async function step(k){if(!o.isConnected)return;const my=++run;i=Math.max(0,Math.min(T.steps.length-1,k));const s=T.steps[i];
     q("#tpN").textContent=`${i+1}/${T.steps.length}`;q("#tpT").textContent=s.t;[...q("#tpDots").children].forEach((d,j)=>d.className=j<i?"ok":j===i?"on":"");
     q("#tpPrev").disabled=i===0;q("#tpNext").textContent=i===T.steps.length-1?"Ahora tú ›":"Siguiente ›";
-    st.guide(s.g);const mv=st.go(s.u,s.u===0&&i>0?2600:2200);await Promise.all([mv,gvSay(s.t)]);
+    st.guide(s.g);const mv=st.go(s.u,s.u===0&&i>0?2600:2200);await Promise.all([mv,gvSay(s.v||s.t)]);
     if(my!==run)return;await new Promise(r=>setTimeout(r,1300));if(my!==run||!auto)return;if(i<T.steps.length-1)step(i+1);else reps()}
   async function reps(){if(!o.isConnected)return;const my=++run;q("#tpCtrl").innerHTML=`<button type="button" class="btn" id="tpAgain">↺ Repetir pasos</button><button type="button" class="btn primary" id="tpSkip">Saltar ›</button>`;
     q("#tpAgain").onclick=()=>restart();q("#tpSkip").onclick=()=>finish();q("#tpDots").hidden=true;
-    q("#tpSub").textContent="Ahora tú, a la vez que la animación: 5 repeticiones muy lentas.";st.guide("back");
+    q("#tpSub").textContent="Ahora tú: 5 muy lentas.";st.guide("back");
     await gvSay("Ahora tú, conmigo. Cinco repeticiones muy lentas.");
-    for(let r=1;r<=5;r++){if(my!==run)return;q("#tpN").textContent=`${r}/5`;q("#tpT").textContent="Baja despacio: cadera atrás, espalda recta…";
+    for(let r=1;r<=5;r++){if(my!==run)return;q("#tpN").textContent=`${r}/5`;q("#tpT").textContent="Baja despacio";
       gvSay(`${["Una","Dos","Tres","Cuatro","Cinco"][r-1]}. Baja despacio`);await st.go(3,3800);if(my!==run)return;
-      q("#tpT").textContent="…y sube apretando los glúteos";gvSay("Sube");await st.go(0,2200);await new Promise(z=>setTimeout(z,400))}
+      q("#tpT").textContent="Sube";gvSay("Sube");await st.go(0,2200);await new Promise(z=>setTimeout(z,400))}
     if(my===run)finish()}
-  function finish(){run++;q("#tpN").textContent="✓";q("#tpT").innerHTML="<b>¡Muy bien!</b> Recuerda:";q("#tpSub").textContent="Ya lo tienes. Cuando quieras, seguimos.";st.guide("");st.go(0,600);
+  function finish(){run++;q("#tpN").textContent="✓";q("#tpT").textContent="¡Muy bien!";q("#tpSub").textContent="Recuerda:";st.guide("");st.go(0,600);
     q("#tpCard").insertAdjacentHTML("beforeend",`<ul class="tp-errs">${T.errs.map(e=>`<li>${esc(e)}</li>`).join("")}</ul>`);
     q("#tpCtrl").innerHTML=`<button type="button" class="btn" id="tpAgain">↺ Practicar otra vez</button><button type="button" class="btn primary" id="tpOk">${onDone&&$("#gsOv")?"Seguir con el entreno":"¡Lista!"}</button>`;
     q("#tpAgain").onclick=()=>restart();q("#tpOk").onclick=()=>close(true);gvSay("¡Muy bien! Ya lo tienes. Recuerda: espalda recta y el peso pegado a las piernas.")}
-  function restart(){q("#tpCard").querySelector(".tp-errs")?.remove();q("#tpDots").hidden=false;q("#tpSub").textContent="Despacio y sin peso (o con muy poco). Sigue mis indicaciones.";
+  function restart(){q("#tpCard").querySelector(".tp-errs")?.remove();q("#tpDots").hidden=false;q("#tpSub").textContent="Despacio y sin peso.";
     q("#tpCtrl").innerHTML=`<button type="button" class="btn" id="tpPrev">‹ Atrás</button><button type="button" class="btn primary" id="tpNext">Siguiente ›</button>`;bind();step(0)}
   function bind(){q("#tpPrev").onclick=()=>{gvStop();step(i-1)};q("#tpNext").onclick=()=>{gvStop();if(i>=T.steps.length-1)reps();else step(i+1)}}
   bind();q("#tpNext").focus();setTimeout(()=>step(0),350)}
@@ -10813,8 +10876,8 @@ function plSwapSheet(idx){const st=plState();if(!st?.a)return;const a=st.a,P=plM
   const grp=[["Más fácil",L.filter(x=>plDif(x)<d0-.35)],["Parecido",L.filter(x=>Math.abs(plDif(x)-d0)<=.35)],["Más reto",L.filter(x=>plDif(x)>d0+.35)]];
   const dots=x=>`<span class="pw-lv" aria-label="Dificultad ${Math.round(plDif(x))} de 5">${[1,2,3,4,5].map(k=>`<i class="${k<=Math.round(plDif(x))?"on":""}"></i>`).join("")}</span>`;
   const ov=document.createElement("div");ov.className="pw-ov an-flat-scope";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Otro ejercicio");
-  ov.innerHTML=`<div class="pw-sh"><div class="pw-grab"></div><div class="pw-h"><div><span class="eyebrow">Cambiar ejercicio ${idx+1}</span><h3>${esc(e.n)}</h3><small>${esc(c.p.map(p=>PL_PARTS.find(x=>x[0]===p)?.[2]||"").filter(Boolean).join(" · "))} · ${esc(PL_PLACES[place]||"")}</small></div><button type="button" class="icon-btn" data-pwx aria-label="Cerrar">✕</button></div>
-    ${L.length?grp.filter(g=>g[1].length).map(([t,G])=>`<h4 class="pw-g">${t}</h4><ul class="pw-l">${G.map(x=>`<li><button type="button" data-pw="${esc(x.n)}"><span class="pw-th" data-th="${esc(x.n)}"></span><span class="pw-t"><b>${esc(x.n)}</b><small>${esc(x.p.map(p=>PL_PARTS.find(z=>z[0]===p)?.[2]||"").filter(Boolean).join(" · "))}</small>${dots(x)}</span><span class="pw-go">Elegir</span></button></li>`).join("")}</ul>`).join("")
+  ov.innerHTML=`<div class="pw-sh"><div class="pw-grab"></div><div class="pw-h"><div><span class="eyebrow">Cambiar por</span><h3>${esc(e.n)}</h3><small>${esc(c.p.map(p=>PL_PARTS.find(x=>x[0]===p)?.[2]||"").filter(Boolean).join(" · "))} · ${esc(PL_PLACES[place]||"")}</small></div><button type="button" class="icon-btn" data-pwx aria-label="Cerrar">✕</button></div>
+    ${L.length?grp.filter(g=>g[1].length).map(([t,G])=>`<h4 class="pw-g">${t}</h4><ul class="pw-l">${G.map(x=>`<li><button type="button" data-pw="${esc(x.n)}"><span class="pw-th" data-th="${esc(x.n)}"></span><span class="pw-t"><b>${esc(x.n)}</b><small>${esc(x.p.map(p=>PL_PARTS.find(z=>z[0]===p)?.[2]||"").filter(Boolean).join(" · "))}</small>${dots(x)}</span><span class="pw-go" aria-hidden="true">›</span></button></li>`).join("")}</ul>`).join("")
       :`<p class="muted">No hay más ejercicios de este grupo para ${esc((PL_PLACES[place]||"").replace(/^\S+\s/,"").toLowerCase())}. Prueba con «Otra opción» o cambia el sitio en las respuestas.</p>`}
     ${st.sw?.s===(st.s||1)&&st.sw.m[idx]?`<button type="button" class="btn pw-reset" data-pwr>↺ Volver al ejercicio propuesto</button>`:""}</div>`;
   document.body.appendChild(ov);requestAnimationFrame(()=>ov.classList.add("on"));
@@ -10828,11 +10891,11 @@ function plSwapSheet(idx){const st=plState();if(!st?.a)return;const a=st.a,P=plM
 {const _rp=renderPlan;renderPlan=function(){_rp();const v=$("#v-plan"),st=plState();if(!v||!st?.a||plStep<4)return;const P=plMake(st.a,st.s||1);
   const blk=v.querySelectorAll(".pl-blk")[1];if(blk){[...blk.querySelectorAll(".pl-ex")].forEach((li,i)=>{const e=P.ex[i];if(!e||e.wu)return;
     const h=li.querySelector(".pl-exh");if(e.swapped)li.classList.add("pl-swd");
-    h.insertAdjacentHTML("afterend",`<div class="pl-exa"><button type="button" class="pl-swap" data-plsw="${i}">⇄ Otro ejercicio</button>${GS_HINGE.test(norm(e.n))?`<button type="button" class="pl-prac" data-plpr="${esc(e.n)}">🎓 Practicar antes</button>`:""}</div>`)});
+    h.insertAdjacentHTML("afterend",`<div class="pl-exa"><button type="button" class="pl-swap" data-plsw="${i}">⇄ Cambiar</button>${GS_HINGE.test(norm(e.n))?`<button type="button" class="pl-prac" data-plpr="${esc(e.n)}">🎓 Practicar</button>`:""}</div>`)});
     blk.querySelectorAll("[data-plsw]").forEach(b=>b.onclick=()=>plSwapSheet(Number(b.dataset.plsw)));
     blk.querySelectorAll("[data-plpr]").forEach(b=>b.onclick=()=>tpOpen(b.dataset.plpr));
-    blk.querySelector(".pl-fmt")?.insertAdjacentHTML("afterend",`<p class="pl-swhint">Toca <b>⇄ Otro ejercicio</b> para cambiar cualquiera por otro que trabaje lo mismo.</p>`)}
-  const g=$("#plGuide");if(g){g.innerHTML="▶ Empezar guiado<small>Cuenta atrás, voz y descansos automáticos</small>";g.onclick=()=>plGuided()}}}
+    }
+  const g=$("#plGuide");if(g){g.innerHTML="▶ Empezar guiado";g.onclick=()=>plGuided()}}}
 function plGuided(){const st=plState();if(!st?.a)return;const P=plMake(st.a,st.s||1),int=Number(st.a.int)||2,rest=P.type==="f"?[90,120,150][int-1]:P.type==="m"?[45,60,75][int-1]:P.type==="r"?10:[30,20,15][int-1];
   const items=[];for(const w of P.warm)items.push({n:w.n,wu:w.wu,work:w.wu==="gen0"?120:40,rest:10,tip:wuFind(w.wu)?.x[2]});
   const workOf=e=>e.wu?45:e.reps?gsRepTime(e.n,e.reps,!!e.side):e.time&&e.time<=120?e.time:e.time?Math.min(e.time,600):e.dist?Math.max(30,Math.round(e.dist*.4)):40;
@@ -10852,6 +10915,158 @@ const GS_SIDE_KEYS=new Set(["stp","bul","sgb","kb","plt","pist","sld","sgc","spl
   if(it&&it.key==="stp"&&!it.tip)it.tip="Usa un escalón o una silla estable. Cambia de pierna a mitad, cuando te avise.";return it}}
 GS_EX.stp&&(GS_EX.stp.ex="Subida al escalón (step-up)");
 GS_EX.rdlb&&(GS_EX.rdlb.ex="Peso muerto rumano con mochila");
+
+/* ================= v145: registro de CrossFit por bloques, casillas según el ejercicio y monigotes más realistas =================
+   · El entreno se apunta en bloques desplegables: Calentamiento, Fuerza / Técnica, uno o varios WOD y Vuelta a la calma.
+     Cada bloque tiene su estilo (For Time, AMRAP, EMOM, Tabata, Chipper…), minutos, resultado y nivel.
+     Se guarda en w.blocks y cada ejercicio lleva b (su bloque). w.type, w.result y w.level salen del primer WOD, así todo lo demás sigue igual.
+   · Cada ejercicio muestra las casillas que le tocan: halterofilia (series, reps, kg y % de tu RM), cardio (metros, km o calorías y tiempo)
+     y gimnásticos (rondas, reps y tiempo).
+   · Monigotes con aspecto real: piel con volumen, camiseta con mangas, pantalón corto, calcetines y zapatillas blancas, coleta y sombra. */
+
+/* ---- Monigotes más realistas ---- */
+Object.assign(BODY.side.ua,{slv:[[-.16,1.4],[-.1,6.4],[.12,7.3],[.42,6.7],[.46,0],[.42,-6.7],[.2,-7.1],[0,-6.9],[-.14,-4]]});
+Object.assign(BODY.front.ua,{slv:[[-.17,0],[-.12,5.9],[.1,7.9],[.42,6.9],[.45,0],[.42,-5.4],[.2,-5.4],[0,-3.6]]});
+Object.assign(BODY.side.th,{sht:[[-.1,9.3],[.2,9.5],[.44,8.9],[.48,0],[.44,-7.6],[.22,-8.8],[0,-9.6],[-.1,-8.2]]});
+Object.assign(BODY.front.th,{sht:[[-.14,7.2],[.12,10],[.44,8.8],[.48,0],[.44,-7.2],[.15,-8],[0,-8.2]]});
+Object.assign(BODY.side.sn,{sock:[[.76,3.3],[1.04,2.9],[1.09,0],[1.04,-3.1],[.76,-3.8]]});
+Object.assign(BODY.front.sn,{sock:[[.76,3.1],[1.04,2.9],[1.09,0],[1.04,-2.9],[.76,-3.1]]});
+{const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("aria-hidden","true");s.setAttribute("width","0");s.setAttribute("height","0");s.style.cssText="position:absolute;width:0;height:0;overflow:hidden";
+  const G=(id,a,b,c)=>`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
+  s.innerHTML=`<defs>${G("tnSk","#F7D6BC","#EDB894","#CF916C")}${G("tnSh","#2C4C88","#1C3768","#122650")}${G("tnSo","#737986","#565B67","#3E434D")}${G("tnShoe","#FFFFFF","#F3F5F8","#D5DCE5")}${G("tnHa","#7A5236","#5A3A24","#3E2716")}</defs>`;
+  document.body.appendChild(s)}
+/* sombra en el suelo para todas las animaciones */
+{const _ma=mountAnim;mountAnim=function(box,ex){const r=_ma(box,ex);try{if(box&&!box.querySelector(".an-shadow")&&!box.querySelector(".an-dual")){const svg=box.querySelector("svg.ex-anim-svg"),fig=svg&&svg.querySelector(".an-fig");
+  if(svg&&fig){const sh=document.createElementNS("http://www.w3.org/2000/svg","ellipse");sh.setAttribute("class","an-shadow");sh.setAttribute("cy",String(AN.G+4));sh.setAttribute("ry","3.6");svg.insertBefore(sh,fig);
+    const loop=()=>{if(!sh.isConnected)return;try{const b=fig.getBBox(),low=b.y+b.height,off=Math.max(0,AN.G+2-low);sh.setAttribute("cx",String(b.x+b.width/2));sh.setAttribute("rx",String(Math.max(10,Math.min(34,b.width*.42)-off*.35)));sh.setAttribute("opacity",String(Math.max(.25,1-off/45)))}catch(e){}requestAnimationFrame(loop)};requestAnimationFrame(loop)}}}catch(e){}return r}}
+
+/* ---- Bloques del entreno ---- */
+const BLK={
+  warm:{t:"Calentamiento",c:"#F59E0B",st:["Movilidad","Activación","Cardio suave","Técnica"]},
+  str:{t:"Fuerza / Técnica",c:"#6366F1",st:["Series","Buscar RM","Complex","EMOM","Técnica"]},
+  wod:{t:"WOD",c:"#F0507A",st:["For Time","AMRAP","EMOM","Tabata","Chipper","Rondas por tiempo","Intervalos","Death by","Escalera"]},
+  cool:{t:"Vuelta a la calma",c:"#10B981",st:["Estiramientos","Movilidad","Respiración","Cardio suave"]}};
+/* qué es cada estilo (muy corto), qué minutos pide y cómo se apunta el resultado */
+const BLK_ST={"For Time":["Acaba lo antes posible","Límite","12:34"],"AMRAP":["Máximas rondas en el tiempo","Minutos","5 + 12"],"EMOM":["Una tarea al empezar cada minuto","Minutos","Completado"],
+  "Tabata":["8 × 20 s a tope y 10 s de descanso","","Reps de la peor ronda"],"Chipper":["Lista larga, cada ejercicio una vez","Límite","18:40"],"Rondas por tiempo":["Varias rondas lo antes posible","Límite","9:15"],
+  "Intervalos":["Trabajo y descanso marcados","Minutos",""],"Death by":["Cada minuto, una rep más","","Minuto 9"],"Escalera":["Las reps suben o bajan","Minutos","Hasta 10"],
+  "Series":["Series con descanso","","5 × 5 · 60 kg"],"Buscar RM":["Subir hasta tu máximo","","85 kg"],"Complex":["Varios movimientos sin soltar la barra","","3 × 50 kg"],"Técnica":["Practicar un movimiento","Minutos",""],
+  "Movilidad":["","Minutos",""],"Activación":["","Minutos",""],"Cardio suave":["","Minutos",""],"Estiramientos":["","Minutos",""],"Respiración":["","Minutos",""]};
+const blkOn=()=>!!document.querySelector("#exRows .blk");
+let blkTarget=null;
+const blkIc=k=>({warm:'<path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"/>',str:'<path d="M3 12h18M6 8v8M9 9v6M18 8v8M15 9v6"/>',wod:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 3h4"/>',cool:'<path d="M12 21c-5-3-8-6-8-10a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 4-3 7-8 10z"/>'}[k]);
+function blkNum(){let n=0;document.querySelectorAll("#exRows .blk[data-k=wod]").forEach(b=>{n++;b.querySelector(".blk-t").textContent=n>1||document.querySelectorAll("#exRows .blk[data-k=wod]").length>1?`WOD ${n}`:"WOD"})}
+function blkSum(b){const st=b.querySelector(".blk-st").value,m=b.querySelector(".blk-m").value.trim(),n=[...b.querySelectorAll(".ex-card")].filter(c=>c.querySelector(".exn").value.trim()).length+(b.querySelector("#liftRows")?document.querySelectorAll("#liftRows .lift-card").length:0),r=b.querySelector(".blk-r").value.trim();
+  b.querySelector(".blk-s").textContent=[st+(m?` ${m}′`:""),n?`${n} ej.`:"",r].filter(Boolean).join(" · ");
+  const d=BLK_ST[st]||["","",""];b.querySelector(".blk-help").textContent=d[0];b.querySelector(".blk-help").hidden=!d[0];
+  const mf=b.querySelector(".blk-mf");mf.hidden=!d[1];mf.querySelector("span").textContent=d[1]||"Minutos";
+  b.querySelector(".blk-r").placeholder=d[2]?`Ej. ${d[2]}`:"Opcional"}
+function blkMake(k,o){o=o||{};const B=BLK[k],el=document.createElement("details");el.className="blk";el.dataset.k=k;el.style.setProperty("--bc",B.c);if(o.open)el.open=true;
+  const st=o.s&&!B.st.includes(o.s)?[o.s,...B.st]:B.st;
+  el.innerHTML=`<summary><span class="blk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${blkIc(k)}</svg></span><span class="blk-h"><b class="blk-t">${B.t}</b><small class="blk-s"></small></span>${k==="wod"?`<button type="button" class="blk-del" aria-label="Quitar este WOD">×</button>`:""}<i class="blk-chev" aria-hidden="true"></i></summary>
+    <div class="blk-body"><div class="blk-row"><label class="blk-f"><span>Estilo</span><select class="blk-st">${st.map(x=>`<option${x===(o.s||B.st[0])?" selected":""}>${esc(x)}</option>`).join("")}</select></label>
+      <label class="blk-f blk-mf"><span>Minutos</span><input class="blk-m num" inputmode="numeric" value="${esc(o.m||"")}" placeholder="—"></label></div>
+      <p class="blk-help"></p>
+      <div class="blk-ex"></div><button type="button" class="btn ghost blk-add">+ Ejercicio</button>
+      <div class="blk-row blk-res"><label class="blk-f"><span>Resultado</span><input class="blk-r" value="${esc(o.r||"")}" autocomplete="off"></label>
+      ${k==="wod"?`<label class="blk-f"><span>Nivel</span><select class="blk-l"><option value="">—</option>${Object.entries(LEVEL).map(([v,t])=>`<option value="${v}"${o.l===v?" selected":""}>${t}</option>`).join("")}</select></label>`:""}</div></div>`;
+  el.querySelector(".blk-add").onclick=()=>{blkTarget=el;const cards=document.querySelectorAll("#exRows .ex-card"),last=cards[cards.length-1],p=!!last&&last.querySelector(".drop-btn")?.getAttribute("aria-pressed")==="true";openPicker(addRow({period:p}).querySelector(".exn"))};
+  el.querySelector(".blk-del")?.addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();const has=[...el.querySelectorAll(".exn")].some(i=>i.value.trim());if(has&&!confirm("¿Quitar este WOD y sus ejercicios?"))return;el.remove();blkNum()});
+  el.addEventListener("input",()=>blkSum(el));el.addEventListener("change",()=>blkSum(el));
+  return el}
+/* monta los bloques en el formulario con los ejercicios que ya hay */
+function blkBuild(w){const R=$("#exRows");if(!R||blkOn())return;const cards=[...R.querySelectorAll(":scope>.ex-card")];
+  const L=(w?.blocks?.length?w.blocks:[{k:"warm"},{k:"str"},{k:"wod",s:w?.type&&w.type!=="Otro"?w.type:"For Time",r:w?.result||"",l:w?.level||"",n:""},{k:"cool"}]).map((b,i)=>({...b,_i:w?.blocks?.length?i:null}));
+  if(!L.some(b=>b.k==="str"))L.splice(L.findIndex(b=>b.k==="wod")<0?1:L.findIndex(b=>b.k==="wod"),0,{k:"str"});
+  if(!L.some(b=>b.k==="warm"))L.unshift({k:"warm"});if(!L.some(b=>b.k==="wod"))L.push({k:"wod",s:"For Time"});if(!L.some(b=>b.k==="cool"))L.push({k:"cool"});
+  const els=L.map(b=>blkMake(b.k,b));const firstW=els.find(e=>e.dataset.k==="wod");
+  els.forEach(e=>R.appendChild(e));
+  const addW=document.createElement("button");addW.type="button";addW.className="btn blk-addw";addW.textContent="+ Otro WOD";
+  addW.onclick=()=>{const lastW=[...R.querySelectorAll(".blk[data-k=wod]")].pop(),n=blkMake("wod",{open:true,s:"AMRAP"});(lastW||R.lastElementChild).after(n);blkNum();blkSum(n);n.scrollIntoView({behavior:"smooth",block:"start"})};
+  const lastW=[...R.querySelectorAll(".blk[data-k=wod]")].pop();lastW.after(addW);
+  /* cada ejercicio a su bloque (los antiguos, al primer WOD) */
+  cards.forEach(c=>{const bi=c._e?.b,j=bi!=null?L.findIndex(x=>x._i===bi):-1;const tgt=j>=0?els[j]:firstW;tgt.querySelector(".blk-ex").appendChild(c)});
+  /* halterofilia por % dentro de Fuerza */
+  const str=els.find(e=>e.dataset.k==="str"),lb=str.querySelector(".blk-ex");["liftLbl","liftRows","addLift"].forEach(id=>{const x=$("#"+id);if(x)lb.after(x)});
+  if($("#addLift"))str.querySelector(".blk-add").after($("#addLift"));
+  /* abiertos: los que tienen algo; si no hay nada, el primer WOD */
+  els.forEach(e=>{if([...e.querySelectorAll(".exn")].some(i=>i.value.trim())||e.querySelector(".blk-r").value||(e.dataset.k==="str"&&document.querySelectorAll("#liftRows .lift-card").length))e.open=true});
+  if(!els.some(e=>e.open))firstW.open=true;
+  blkNum();els.forEach(blkSum);$("#wodForm").classList.add("has-blk");["#fType","#fLevelSeg","#fResult"].forEach(q=>$(q)?.closest(".field")?.classList.add("blk-old"));$("#exRows").previousElementSibling?.classList.add("blk-old");$("#addEx")?.classList.add("blk-old")}
+function blkUnbuild(){const R=$("#exRows");if(!R||!blkOn())return;const f=$("#wodForm");
+  ["liftLbl","liftRows","addLift"].forEach(id=>{const x=$("#"+id);if(x)R.after(x)});const lr=$("#liftRows"),al=$("#addLift"),ll=$("#liftLbl");if(ll&&lr&&al){$("#addEx").after(ll);ll.after(lr);lr.after(al)}
+  R.querySelectorAll(".ex-card").forEach(c=>R.appendChild(c));R.querySelectorAll(".blk,.blk-addw").forEach(x=>x.remove());f.classList.remove("has-blk")}
+/* lo que se guarda */
+function blkRead(){if(!blkOn())return{};const out=[];let first=null;
+  document.querySelectorAll("#exRows .blk").forEach(b=>{const has=[...b.querySelectorAll(".ex-card")].some(c=>c.querySelector(".exn").value.trim())||b.querySelector(".blk-r").value.trim()||(b.dataset.k==="str"&&document.querySelectorAll("#liftRows .lift-card").length);
+    if(!has){b.dataset.b="";return}b.dataset.b=String(out.length);
+    const o={k:b.dataset.k,s:b.querySelector(".blk-st").value};const m=b.querySelector(".blk-m").value.trim(),r=b.querySelector(".blk-r").value.trim(),l=b.querySelector(".blk-l")?.value,n=b.querySelector(".blk-n")?.value.trim();
+    if(m)o.m=Number(m)||m;if(r)o.r=r;if(l)o.l=l;if(n)o.n=n;out.push(o);if(o.k==="wod"&&!first)first=o});
+  return out.length?{blocks:out}:{}}
+/* antes de guardar: el primer WOD rellena tipo, resultado, nivel y nombre, y se numeran los bloques */
+document.addEventListener("submit",ev=>{if(ev.target?.id!=="wodForm"||!blkOn()||formKind==="gym")return;const r=blkRead();const W=(r.blocks||[]).find(b=>b.k==="wod")||(r.blocks||[])[0];
+  /* cardio en km: se guarda en metros */
+  document.querySelectorAll("#exRows .ex-card.k-card").forEach(c=>{const u=c.querySelector(".exu")?.value||"m",x=c.querySelector(".exr");if(u==="km"&&x.value.trim()){const v=num(x.value);if(v){x.value=String(Math.round(v*1000))}c.querySelector(".exu").value="m";c.dataset.u="m"}else c.dataset.u=u});
+  if(!W)return;let t=[...document.querySelectorAll("[name=ftype]")].find(x=>x.value===W.s);
+  if(!t){t=document.createElement("input");t.type="radio";t.name="ftype";t.value=W.s;t.hidden=true;$("#fType").appendChild(t)}t.checked=true;
+  $("#fResult").value=W.r||"";if(W.k==="wod")setLevel(W.l||null);if(!$("#fName").value.trim()&&W.n)$("#fName").value=W.n},true);
+let blkOpening=false;
+{const _of=openForm;openForm=function(w){blkUnbuild();blkOpening=true;try{_of(w)}finally{blkOpening=false}if(formKind!=="gym")blkBuild(w)}}
+{const _pf=paintFormKind;paintFormKind=function(){_pf();try{if(blkOpening||!$("#v-new")||$("#v-new").hidden)return;if(formKind==="gym")blkUnbuild();else blkBuild(null)}catch(e){}}}
+
+/* ---- Casillas según el tipo de ejercicio ---- */
+function exKind(n){if(!n)return"";const s=norm(n),f=findEx(n);
+  if(/remo con|ring row|upright|remo en polea|remo con barra|remo con mancuerna|remo al menton|remo invertido/.test(s))return"gim";
+  if(/\b(row|remo)\b|bike|bici|\bski\b|\brun\b|carrera|cinta|eliptica|assault|echo|natacion|nadar|swim|sprint|shuttle|caminar|walk|sled|trineo/.test(s)||exUnit(n)==="m")return"card";
+  if(f&&["hal","fue","kb"].includes(f.c))return"halt";
+  if(/snatch|clean|jerk|deadlift|peso muerto|thruster|press|wall ball|swing|front squat|back squat|overhead|sentadilla (frontal|trasera|con barra)|hip thrust|farmer/.test(s))return"halt";
+  return"gim"}
+const exCalDef=n=>/assault|echo|bike|bici|\bski\b/.test(norm(n||""));
+function exAdapt(el,e){if(!el||formKind==="gym")return;const nm=el.querySelector(".exn"),n=nm.value.trim(),k=exKind(n);
+  ["k-halt","k-card","k-gim"].forEach(c=>el.classList.remove(c));if(!k){el.dataset.kind="";return}el.classList.add("k-"+k);el.dataset.kind=k;
+  const fld=sel=>el.querySelector(sel)?.closest(".field"),lab=sel=>{const i=el.querySelector(sel);return i&&el.querySelector(`label[for="${i.id}"]`)};
+  const fs=fld(".exs"),fr=fld(".exr"),fw=fld(".exw"),ft=fld(".ext"),wv=el.querySelector(".exw").value.trim(),tv=el.querySelector(".ext").value.trim();
+  /* % del RM (solo halterofilia) */
+  let fp=el.querySelector(".f-pct");if(!fp){fp=document.createElement("div");fp.className="field f-pct";const id="expct"+Math.random().toString(36).slice(2,7);
+    fp.innerHTML=`<label for="${id}">% RM</label><input class="num expct" id="${id}" inputmode="decimal" placeholder="—"><small class="pct-rm"></small>`;fw.after(fp);
+    const W=el.querySelector(".exw"),P=fp.querySelector(".expct");let lock=false;
+    const rm=()=>{try{return rmFor(el.querySelector(".exn").value.trim())?.v||0}catch(x){return 0}};
+    W.addEventListener("input",()=>{if(lock||el.dataset.kind!=="halt")return;const R=rm(),v=num(W.value);if(R&&v){lock=true;P.value=String(Math.round(v/R*100));lock=false}});
+    P.addEventListener("input",()=>{if(lock)return;const R=rm(),p=num(P.value);if(R&&p){lock=true;W.value=String(Math.round(R*p/100/.5)*.5).replace(".",",");W.classList.remove("auto");W.dispatchEvent(new Event("input",{bubbles:true}));lock=false}});
+    if(e?.pct)P.value=String(e.pct)}
+  const R=(()=>{try{return rmFor(n)?.v||0}catch(x){return 0}})();fp.querySelector(".pct-rm").textContent=R?`RM ${String(R).replace(".",",")} kg`:"Sin RM";{const P=fp.querySelector(".expct"),wv2=num(el.querySelector(".exw").value);if(k==="halt"&&R&&wv2&&!P.value.trim())P.value=String(Math.round(wv2/R*100))}
+  fp.hidden=k!=="halt";
+  /* unidad del cardio */
+  let us=el.querySelector(".exu");const rl=lab(".exr");
+  if(k==="card"){if(!us){us=document.createElement("select");us.className="exu";us.setAttribute("aria-label","Unidad");us.innerHTML=`<option value="m">Metros</option><option value="km">Km</option><option value="cal">Calorías</option>`;
+      us.value=e?.u||(exCalDef(n)&&exUnit(n)!=="m"?"cal":"m");rl.hidden=true;rl.after(us);us.onchange=()=>{el.querySelector(".exr").inputMode=us.value==="km"?"decimal":"numeric"}}
+    us.hidden=false;rl.hidden=true}else{if(us)us.hidden=true;rl.hidden=false;rl.textContent="Reps"}
+  lab(".exs").textContent=k==="halt"?"Series":"Rondas";
+  fw.hidden=k!=="halt"&&!wv;ft.hidden=k==="halt"&&!tv;fs.hidden=false;fr.hidden=false}
+{const _ar=addRow;addRow=function(e={}){const el=_ar(e);try{el._e=e;if(formKind!=="gym"){
+  if(blkOn()){const t=(e.b!=null?null:blkTarget)||[...document.querySelectorAll("#exRows .blk[data-k=wod]")][0];if(t&&e.b==null)t.querySelector(".blk-ex").appendChild(el);blkTarget=null}
+  const nm=el.querySelector(".exn");exAdapt(el,e);nm.addEventListener("change",()=>exAdapt(el));nm.addEventListener("input",()=>exAdapt(el));
+  const b=el.closest(".blk");if(b)blkSum(b)}}catch(x){}return el}}
+/* el picker escribe el nombre sin lanzar eventos en algunos casos: se revisa al cerrarlo */
+setInterval(()=>{if(!blkOn())return;document.querySelectorAll("#exRows .ex-card").forEach(c=>{const n=c.querySelector(".exn").value.trim();if(c._kn!==n){c._kn=n;exAdapt(c);const b=c.closest(".blk");if(b)blkSum(b)}})},700);
+/* textos de cada ejercicio: metros, km, calorías y % */
+{const _en=exNums;exNums=function(e){let s=_en(e);try{const u=e.u||(exUnit(e.name)==="m"?"m":"");
+  if(e.reps&&(u==="m"||u==="cal")){const r=num(e.reps),t=u==="cal"?`${e.reps} cal`:r>=1000?`${String(Math.round(r/10)/100).replace(".",",")} km`:`${e.reps} m`;s=s.replace(`${e.reps} reps`,t)}
+  if(num(e.pct))s+=` · ${Math.round(num(e.pct))} %`;if(exKind(e.name)==="halt")s=s.replace(/^(\S+) rondas ·/," $1 series ·".trim()).replace(/^1 ronda ·/,"1 serie ·")}catch(x){}return s}}
+/* ---- Detalle del entreno: ejercicios agrupados por bloque ---- */
+{const _ow=openWod;openWod=function(id){_ow(id);try{const x=workouts.find(w=>w.id===id),v=$("#v-wod");if(!x||!v||!x.blocks?.length)return;
+  const sec=[...v.querySelectorAll(".sec")].find(s=>s.querySelector("h3")?.textContent==="Ejercicios");const box=sec?.querySelector(".pr-box");if(!box)return;
+  const nodes=[...box.querySelectorAll(":scope>.wod-ex")],ex=(x.exercises||[]).filter(e=>!e.fromLift);if(nodes.length!==ex.length)return;
+  box.innerHTML="";box.classList.add("wb-box");let wn=0;const nW=x.blocks.filter(b=>b.k==="wod").length;
+  x.blocks.forEach((b,bi)=>{const B=BLK[b.k]||BLK.wod,mine=nodes.filter((_,i)=>ex[i].b===bi);if(b.k==="wod")wn++;
+    const t=b.k==="wod"?(b.n||(nW>1?`WOD ${wn}`:"WOD")):B.t,meta=[b.s+(b.m?` ${b.m} min`:""),b.l?LEVEL[b.l]:""].filter(Boolean).join(" · ");
+    const h=document.createElement("div");h.className="wb-h";h.style.setProperty("--bc",B.c);
+    h.innerHTML=`<span class="wb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${blkIc(b.k)}</svg></span><div><b>${esc(t)}</b><small>${esc(meta)}</small></div>${b.r?`<span class="wb-r">${esc(b.r)}</span>`:""}`;
+    box.appendChild(h);mine.forEach(n=>box.appendChild(n));if(b.k==="str"&&!mine.length&&(x.lifts||[]).length){const p=document.createElement("p");p.className="wb-note";p.textContent="Halterofilia por %: más abajo";box.appendChild(p)}});
+  nodes.filter((_,i)=>ex[i].b==null||!x.blocks[ex[i].b]).forEach(n=>box.appendChild(n));
+  /* con varios WOD, arriba se ven todos los resultados */
+  const res=x.blocks.filter(b=>b.k==="wod"&&b.r);const big=v.querySelector(".big-result");if(big&&res.length>1){let k=0;big.innerHTML=x.blocks.filter(b=>b.k==="wod").map(b=>{k++;return b.r?`<span class="wb-big"><small>${esc(b.n||"WOD "+k)}</small>${esc(b.r)}</span>`:""}).join("")}
+}catch(e){}}}
 
 </script>
 

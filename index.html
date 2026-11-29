@@ -4526,7 +4526,7 @@ function goalBarHTML(done,goal,met,style){
   if(style==="capsula"){
     const dow=(new Date().getDay()+6)%7,left=7-dow;
     return`<div class="gb gb-cap${met?" met":""}" role="img" aria-label="${label}"><div class="gb-row"><div class="gb-track">${Array.from({length:n},(_,i)=>`<span class="${i<d?"on":""}"></span>`).join("")}</div><span class="gb-cup">${ico(TROPHY)}</span></div>
-      <div class="gb-foot"><span><b>${pct} %</b> del reto</span><span>${met?"¡Reto cumplido!":`Quedan ${left} ${left===1?"día":"días"} de semana`}</span></div></div>`}
+      <div class="gb-foot"><span><b>${pct} %</b> del reto</span><span>${met?"¡Reto cumplido!":`${left===1?"Queda":"Quedan"} ${left} ${left===1?"día":"días"} de la semana`}</span></div></div>`}
   if(style==="kilos"){
     const P=GB_PLATES.slice(0,n),sm=n>4,plate=(i,side)=>{const[c,kg]=P[i],h=Math.round((sm?60:72)-i*(sm?5:7)),w=sm?11:15,on=i<d;
       return on?`<span class="gb-pl" style="width:${w}px;height:${h}px;background:linear-gradient(90deg,rgba(255,255,255,.18),rgba(0,0,0,.18)),${c};color:${kg===5?"#374151":"#fff"}"><i${side==="L"?' class="l"':""}>${sm?"":String(kg).replace(".",",")}</i></span>`

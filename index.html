@@ -3068,6 +3068,69 @@ button.cd{border:0;font:inherit;font-family:var(--f-mono);cursor:pointer;padding
 .eff-rpe input:checked+label{background:var(--brand);border-color:var(--brand);color:#fff}
 .eff-row{display:flex;gap:10px;align-items:end;justify-content:space-between;margin-top:8px}.eff-row small{color:var(--muted);flex:1}
 .eff-hr{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700;color:var(--muted);width:120px}.eff-hr input{min-height:40px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:15px;padding:6px 10px}
+
+/* v148: «continente» de la app según el diseño de la usuaria: oscuro elegante con violeta, tarjetas redondeadas, letra condensada en títulos y cifras.
+   Los colores salen de las variables del tema, así cada tema lo adapta. */
+:root:not([data-skin]){--bg:#F4F3F8;--surface:#FFFFFF;--surface-2:#EFEDF5;--ink:#17151F;--muted:#6B6878;--line:#E2DFEA;--accent:#8B5CF6;--accent-ink:#FFFFFF;--brand:#8B5CF6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]):not([data-skin]){--bg:#0E0E11;--surface:#1A1A1F;--surface-2:#141418;--ink:#F3F3F6;--muted:#9C9CA8;--line:#2A2A31;--accent:#A57BF5;--accent-ink:#FFFFFF;--brand:#A57BF5}}
+:root[data-theme="dark"]:not([data-skin]){--bg:#0E0E11;--surface:#1A1A1F;--surface-2:#141418;--ink:#F3F3F6;--muted:#9C9CA8;--line:#2A2A31;--accent:#A57BF5;--accent-ink:#FFFFFF;--brand:#A57BF5}
+/* títulos y cifras: condensada, sin mayúsculas forzadas */
+h2.view-title{text-transform:none;font-size:32px;letter-spacing:0;font-weight:700}
+.sec h3{text-transform:none;font-size:22px;letter-spacing:0}
+.stat b,.big-result,.kc-hero b{font-family:var(--f-display);font-weight:700;letter-spacing:0}
+/* tarjetas */
+.wod,.stat,.pr-box,.ex-card,.lift-card,.goal,.mw-item,.tool,.empty,.confirm,.shop-card,.wallet,.td,.plan-card,.pl-ex,.pl-blk,.cs-panel,.eff-box,#exRows .blk,.kc2-how{border-radius:18px}
+.wod,.stat,.pr-box,.tool{border-color:var(--line)}
+/* botones en píldora */
+.btn{border-radius:999px;font-weight:700}
+.btn.primary{box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 28%,transparent)}
+input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{border-radius:12px}
+/* barra de pestañas: la activa en el color principal */
+.tab[aria-current="page"]{color:var(--brand)}
+.tab-new{background:var(--brand);color:#fff;box-shadow:0 6px 18px color-mix(in srgb,var(--brand) 40%,transparent)}
+/* calorías en el color del tema */
+.kc-hero{background:linear-gradient(135deg,var(--brand),color-mix(in srgb,var(--brand) 62%,#000))}
+/* ---- Entreno guiado con el tema (oscuro por defecto) y anillo de tiempo ---- */
+.gs3{--gc:var(--brand);background:var(--bg);color:var(--ink)}
+.gs3[data-ph=rest]{--gc:#10B981;background:color-mix(in srgb,#10B981 9%,var(--bg))}.gs3[data-ph=prep]{--gc:#F59E0B;background:color-mix(in srgb,#F59E0B 8%,var(--bg))}.gs3[data-ph=pause]{--gc:var(--muted);background:var(--bg)}
+.gs3 .icon-btn{color:var(--ink)}.gs3 .gs-nj,.gs3 .gs-ic{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.gs3 .gs-bar i{background:var(--line)}
+.gs3 .gs-nm{color:var(--ink)}.gs3 .gs-sub{color:var(--muted)}.gs3 .gs-sub b{color:var(--ink)}.gs3 .gs-tip,.gs3 .gs-cnt,.gs3 .gs-hurt{color:var(--muted)}
+.gs3 .gs-b2{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.gs3 .gs-pbar{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.gs3 .gs-rx button{background:var(--surface);color:#10B981;border-color:color-mix(in srgb,#10B981 50%,var(--line))}
+.gs3 .gs-stage{flex:0 1 auto;max-height:28vh}.gs3 .gs-anim .ex-anim-svg{max-height:26vh}
+.gs-ring{position:relative;width:min(62vw,236px);aspect-ratio:1;display:grid;place-items:center;margin:2px auto 4px}
+.gs-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.gs-ring .r0{fill:none;stroke:color-mix(in srgb,var(--gc) 16%,var(--line));stroke-width:7}.gs-ring .r1{fill:none;stroke:var(--gc);stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset .2s linear}
+.gs-ring .gs-in{position:relative;display:flex;flex-direction:column;align-items:center}
+.gs3 .gs-big{font-family:var(--f-display);font-weight:700;font-size:clamp(64px,19vw,96px);letter-spacing:0;color:var(--ink)}
+.gs3 .gs-of{font-family:var(--f-display);font-size:20px;color:var(--muted);margin-top:2px}
+.gs3 .gs-lbl{font-family:var(--f-display);font-size:19px;letter-spacing:.04em}
+.gs3 .gs-nm{font-family:var(--f-display);font-size:clamp(24px,7vw,30px);font-weight:700;font-style:italic}
+.gs3 .gs-pbar i{opacity:.9}
+/* pantalla final */
+.gs3 .gs-done{gap:14px;max-width:380px}
+.gs-dk{width:84px;height:84px;border-radius:50%;border:3px solid var(--brand);display:grid;place-items:center;color:var(--brand)}.gs-dk svg{width:42px;height:42px}
+.gs3 .gs-done h2{font-family:var(--f-display);font-size:34px;line-height:1.05}
+.gs-dl{list-style:none;margin:6px 0;padding:0;width:100%;display:flex;flex-direction:column;gap:14px}
+.gs-dl li{display:flex;align-items:center;gap:16px;text-align:left}.gs-dl svg{width:34px;height:34px;color:var(--muted);flex:none}
+.gs-dl b{display:block;font-family:var(--f-display);font-size:32px;line-height:1}.gs-dl small{color:var(--muted);font-size:14px}
+.gs-dl li.k svg{color:#F97316}
+.gs3 .gs-done .btn{border-radius:999px}.gs3 .gs-done .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.gs-dgood{font-family:var(--f-display);font-size:22px;margin:0}
+
+/* v148: el tema por defecto (v2) pasa a violeta y oscuro elegante */
+:root.v2:not([data-skin]){--bg:#F4F3F8;--surface:#FFFFFF;--surface-2:#EFEDF5;--ink:#17151F;--muted:#6B6878;--line:#E2DFEA;--accent:#8B5CF6;--accent-ink:#FFFFFF;--brand:#8B5CF6;--volt:#C4B5FD}
+@media (prefers-color-scheme:dark){:root.v2:not([data-skin]):not([data-theme="light"]){--bg:#0E0E11;--surface:#1A1A1F;--surface-2:#222228;--ink:#F3F3F6;--muted:#9C9CA8;--line:#2A2A31;--accent:#A57BF5;--accent-ink:#FFFFFF;--brand:#A57BF5;--volt:#A57BF5}}
+:root.v2:not([data-skin])[data-theme="dark"]{--bg:#0E0E11;--surface:#1A1A1F;--surface-2:#222228;--ink:#F3F3F6;--muted:#9C9CA8;--line:#2A2A31;--accent:#A57BF5;--accent-ink:#FFFFFF;--brand:#A57BF5;--volt:#A57BF5}
+:root.v2:not([data-skin]) .btn{border-radius:999px}
+:root.v2:not([data-skin]) .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+:root.v2:not([data-skin]) .tab-new{background:var(--brand);color:#fff;box-shadow:0 6px 18px color-mix(in srgb,var(--brand) 40%,transparent)}
+:root.v2:not([data-skin]) .tab[aria-current="page"]{color:var(--brand)}
+:root.v2:not([data-skin]) .mode-sw{border-radius:999px}:root.v2:not([data-skin]) .mode-sw button{border-radius:999px}
+:root.v2:not([data-skin]) .mode-sw button[aria-checked="true"]{background:var(--brand);color:#fff}
+:root.v2:not([data-skin]) .td-cta{background:var(--brand);color:#fff}
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.97.0"></script>
@@ -11225,6 +11288,28 @@ let effT=0;function effLive(){clearTimeout(effT);effT=setTimeout(()=>{const k=$(
 {const _of=openForm;openForm=function(w){_of(w);effBuild();document.querySelectorAll("[name=fRpe]").forEach(r=>r.checked=Number(r.value)===Number(w?.rpe));const h=$("#fHr");if(h)h.value=w?.hr||"";
   const t=$("#effTxt");if(t)t.textContent=w?.rpe?`${w.rpe} · ${RPE_TXT[w.rpe]}`:"¿Cómo de duro ha sido? (1 muy fácil – 10 máximo)";effLive()}}
 document.addEventListener("input",ev=>{if(ev.target.closest?.("#wodForm"))effLive()});document.addEventListener("change",ev=>{if(ev.target.closest?.("#wodForm"))effLive()});
+
+/* v148: entreno guiado con anillo de tiempo y pantalla final como el diseño de la usuaria */
+{const _b=gsBuild;gsBuild=function(){_b();const big=$("#gsBig");if(!big||big.closest(".gs-ring"))return;const r=document.createElement("div");r.className="gs-ring";
+  r.innerHTML=`<svg viewBox="0 0 120 120" aria-hidden="true"><circle class="r0" cx="60" cy="60" r="54"/><circle class="r1" id="gsR1" cx="60" cy="60" r="54"/></svg><div class="gs-in"></div>`;
+  big.before(r);const inn=r.querySelector(".gs-in");inn.appendChild(big);const of=document.createElement("span");of.className="gs-of";of.id="gsOf";inn.appendChild(of);
+  const lbl=$("#gsLbl");if(lbl)r.before(lbl)}}
+{const _p=gsPaint;gsPaint=function(full){_p(full);try{if(!GS)return;const c=$("#gsR1");if(!c)return;const dur=gsDur(),rem=GS.paused?GS.left:Math.max(0,GS.end-Date.now()),C=2*Math.PI*54;
+  c.style.strokeDasharray=String(C);c.style.strokeDashoffset=String(C*(1-rem/(dur*1000)));
+  const x=gsCur(),of=$("#gsOf");if(of)of.textContent=GS.ph==="work"&&!x.reps?`/ ${gsMMSS(dur)}`:GS.ph==="rest"?`/ ${gsMMSS(dur)}`:""}catch(e){}}}
+{const _f=gsFinish;gsFinish=function(){const g=GS;let mins=0,K=0,n=0;try{if(g){mins=Math.max(1,Math.round((Date.now()-g.t0)/60000));n=g.items.length;K=wodKcal(gsWorkout(mins)).kcal}}catch(e){}
+  _f();try{const d=document.querySelector("#gsOv .gs-done");if(!d)return;
+    const ic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+    d.querySelector(".gs-de")?.replaceWith(Object.assign(document.createElement("span"),{className:"gs-dk",innerHTML:ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>')}));
+    const h=d.querySelector("h2");if(h)h.textContent="¡Entrenamiento completado!";
+    const st=d.querySelector(".gs-stats");if(st){const ul=document.createElement("ul");ul.className="gs-dl";
+      ul.innerHTML=`<li>${ic('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 3h4"/>')}<div><b>${mins} min</b><small>Tiempo total</small></div></li>
+        <li>${ic('<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>')}<div><b>${n}</b><small>Ejercicios</small></div></li>
+        ${K?`<li class="k">${ic('<path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"/>')}<div><b>≈ ${fmtKcal(K)}</b><small>Calorías aprox.</small></div></li>`:""}`;
+      st.replaceWith(ul);ul.insertAdjacentHTML("afterend",`<p class="gs-dgood">Gran trabajo 💪</p>`)}
+    const sv=$("#gsSave");if(sv)sv.textContent="Guardar resultado";
+    const cl=$("#gsClose");if(cl&&navigator.share&&!$("#gsShare")){const b=document.createElement("button");b.type="button";b.className="btn";b.id="gsShare";b.textContent="Compartir";
+      b.onclick=()=>{navigator.share({title:"TochiNuri",text:`He terminado «${g?.title||"mi entreno"}» en TochiNuri: ${mins} min${K?` · ≈ ${fmtKcal(K)} kcal`:""} 💪`}).catch(()=>{})};cl.before(b)}}catch(e){}}}
 
 </script>
 

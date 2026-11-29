@@ -3247,12 +3247,13 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{b
 :root.v2:not([data-skin]):not([data-theme="dark"]) body{background:radial-gradient(420px 380px at 112% 6%,color-mix(in srgb,var(--brand) 13%,transparent),transparent 70%),radial-gradient(380px 420px at -18% 62%,color-mix(in srgb,var(--brand) 10%,transparent),transparent 70%),radial-gradient(360px 300px at 115% 96%,color-mix(in srgb,var(--brand) 12%,transparent),transparent 70%),var(--bg);background-attachment:fixed}
 @media (prefers-color-scheme:dark){:root.v2:not([data-skin]):not([data-theme="light"]) body{background:var(--bg)}}
 /* tarjeta de hoy con la atleta */
-#todayCard .td.todo{background:linear-gradient(90deg,rgba(14,14,16,.78) 0%,rgba(14,14,16,.45) 48%,rgba(14,14,16,.05) 80%),url(images/ui/hoy-atleta.jpg) 50% 18%/cover no-repeat,#141416!important;min-height:290px;border-radius:26px;padding:26px 20px 22px}
+#todayCard .td.todo{background:linear-gradient(90deg,rgba(20,20,22,.9),rgba(20,20,22,.72)),url(images/ui/hoy-fondo.jpg) center/cover no-repeat,#18181A!important;min-height:280px;border-radius:26px;padding:26px 20px 22px}
+#todayCard .td.todo::before{content:"";position:absolute;top:0;right:0;bottom:0;width:56%;background:url(images/ui/hoy-atleta.jpg) 0% 18%/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.7) 9%,#000 20%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.7) 9%,#000 20%);pointer-events:none}
 #todayCard .td.todo>*{position:relative;z-index:1}
 #todayCard .td.todo .td-k{opacity:.95;position:relative;padding-bottom:12px;letter-spacing:.06em}
 #todayCard .td.todo .td-k::after{content:"";position:absolute;left:0;bottom:0;width:58%;height:3px;border-radius:3px;background:var(--brand)}
-#todayCard .td.todo .td-q{font-size:40px;max-width:11ch;text-shadow:0 2px 14px rgba(0,0,0,.55)}
-#todayCard .td.todo .td-s{max-width:20ch;opacity:.9}
+#todayCard .td.todo .td-q{font-size:36px;max-width:13ch;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+#todayCard .td.todo .td-s{max-width:17ch;opacity:.9}
 :root.v2:not([data-skin]) .td-cta{background:var(--brand);color:#fff;padding:13px 20px;font-size:17px;box-shadow:0 8px 20px color-mix(in srgb,var(--brand) 40%,transparent)}
 .td-cta .v6-db{width:26px;height:16px}
 /* títulos de sección con icono */

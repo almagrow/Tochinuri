@@ -3071,9 +3071,6 @@ button.cd{border:0;font:inherit;font-family:var(--f-mono);cursor:pointer;padding
 
 /* v148: «continente» de la app según el diseño de la usuaria: oscuro elegante con violeta, tarjetas redondeadas, letra condensada en títulos y cifras.
    Los colores salen de las variables del tema, así cada tema lo adapta. */
-:root:not([data-skin]){--bg:#F4F3F8;--surface:#FFFFFF;--surface-2:#EFEDF5;--ink:#17151F;--muted:#6B6878;--line:#E2DFEA;--accent:#8B5CF6;--accent-ink:#FFFFFF;--brand:#8B5CF6}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]):not([data-skin]){--bg:#0E0E11;--surface:#1A1A1F;--surface-2:#141418;--ink:#F3F3F6;--muted:#9C9CA8;--line:#2A2A31;--accent:#A57BF5;--accent-ink:#FFFFFF;--brand:#A57BF5}}
-:root[data-theme="dark"]:not([data-skin]){--bg:#0E0E11;--surface:#1A1A1F;--surface-2:#141418;--ink:#F3F3F6;--muted:#9C9CA8;--line:#2A2A31;--accent:#A57BF5;--accent-ink:#FFFFFF;--brand:#A57BF5}
 /* títulos y cifras: condensada, sin mayúsculas forzadas */
 h2.view-title{text-transform:none;font-size:32px;letter-spacing:0;font-weight:700}
 .sec h3{text-transform:none;font-size:22px;letter-spacing:0}
@@ -3120,16 +3117,12 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{b
 .gs3 .gs-done .btn{border-radius:999px}.gs3 .gs-done .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
 .gs-dgood{font-family:var(--f-display);font-size:22px;margin:0}
 
-/* v148: el tema por defecto (v2) pasa a violeta y oscuro elegante */
-:root.v2:not([data-skin]){--bg:#F4F3F8;--surface:#FFFFFF;--surface-2:#EFEDF5;--ink:#17151F;--muted:#6B6878;--line:#E2DFEA;--accent:#8B5CF6;--accent-ink:#FFFFFF;--brand:#8B5CF6;--volt:#C4B5FD}
-@media (prefers-color-scheme:dark){:root.v2:not([data-skin]):not([data-theme="light"]){--bg:#0E0E11;--surface:#1A1A1F;--surface-2:#222228;--ink:#F3F3F6;--muted:#9C9CA8;--line:#2A2A31;--accent:#A57BF5;--accent-ink:#FFFFFF;--brand:#A57BF5;--volt:#A57BF5}}
-:root.v2:not([data-skin])[data-theme="dark"]{--bg:#0E0E11;--surface:#1A1A1F;--surface-2:#222228;--ink:#F3F3F6;--muted:#9C9CA8;--line:#2A2A31;--accent:#A57BF5;--accent-ink:#FFFFFF;--brand:#A57BF5;--volt:#A57BF5}
+/* v148/v152: tema por defecto: botones en píldora y color principal (naranja de v2) */
 :root.v2:not([data-skin]) .btn{border-radius:999px}
 :root.v2:not([data-skin]) .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
 :root.v2:not([data-skin]) .tab-new{background:var(--brand);color:#fff;box-shadow:0 6px 18px color-mix(in srgb,var(--brand) 40%,transparent)}
 :root.v2:not([data-skin]) .tab[aria-current="page"]{color:var(--brand)}
 :root.v2:not([data-skin]) .mode-sw{border-radius:999px}:root.v2:not([data-skin]) .mode-sw button{border-radius:999px}
-:root.v2:not([data-skin]) .mode-sw button[aria-checked="true"]{background:var(--brand);color:#fff}
 :root.v2:not([data-skin]) .td-cta{background:var(--brand);color:#fff}
 
 /* v149: fotos de técnica */
@@ -3142,8 +3135,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{b
 .gs3 .gs-anim .exm img{max-height:24vh;width:auto;margin:0 auto}.gs3 .gs-anim .exm-bar,.gs3 .gs-anim .an-cues{display:none}
 
 /* v150: diseño de la usuaria pantalla por pantalla */
-:root.v2:not([data-skin]){--f-display:"Barlow Condensed","Arial Narrow",sans-serif;--f-body:"Barlow",-apple-system,system-ui,sans-serif;--f-serif:"Cormorant Garamond","Cinzel",Georgia,serif}
-:root.v2:not([data-skin])[data-theme="dark"],:root.v2:not([data-skin]):not([data-theme="light"]){--bg:#0B0B0E;--surface:#17171C;--surface-2:#1F1F25;--line:#26262D;--ink:#F4F4F7;--muted:#A3A3AE;--brand:#A47AF3;--accent:#A47AF3;--accent-ink:#fff}
+:root.v2:not([data-skin]){--f-display:"Barlow Condensed","Arial Narrow",sans-serif;--f-serif:"Cormorant Garamond","Cinzel",Georgia,serif}
 .v5i{width:22px;height:22px;flex:none}
 /* barra de abajo */
 .v5-tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-family:var(--f-display);font-size:13px;font-weight:500;letter-spacing:.01em;color:var(--muted)}
@@ -3247,6 +3239,53 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{b
 .v5-hero{position:relative;margin:0 -16px 10px;min-height:360px;background:linear-gradient(180deg,rgba(11,11,14,0) 35%,#0B0B0E 96%),var(--ph) center 20%/cover #111;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 16px 10px}
 .v5-logo{display:flex;flex-direction:column;align-items:center}.v5-logo .v5i{width:64px;height:40px;color:var(--brand)}.v5-logo b{font-family:var(--f-serif);font-weight:600;font-size:44px;letter-spacing:.04em;line-height:1}
 .v5-logo small{letter-spacing:.32em;font-size:12px;opacity:.85;margin-top:4px}.v5-hero p{letter-spacing:.22em;font-size:13px;opacity:.9;margin:16px 0 0}
+
+/* v152: inicio como la imagen de la usuaria: fotos (atleta, kettlebell y mancuerna), iconos y gráficos, en naranja */
+:root.v2:not([data-skin]) .tne svg [stroke="#7F5AF0"]{stroke:var(--brand)}:root.v2:not([data-skin]) .tne svg [fill="#7F5AF0"]{fill:var(--brand)}
+:root.v2:not([data-skin]) .tne svg [stroke="#F2784B"]{stroke:var(--brand)}:root.v2:not([data-skin]) .tne svg [fill="#F2784B"]{fill:var(--brand)}
+/* fondo con manchas suaves (solo en claro) */
+:root.v2:not([data-skin]):not([data-theme="dark"]) body{background:radial-gradient(420px 380px at 112% 6%,color-mix(in srgb,var(--brand) 13%,transparent),transparent 70%),radial-gradient(380px 420px at -18% 62%,color-mix(in srgb,var(--brand) 10%,transparent),transparent 70%),radial-gradient(360px 300px at 115% 96%,color-mix(in srgb,var(--brand) 12%,transparent),transparent 70%),var(--bg);background-attachment:fixed}
+@media (prefers-color-scheme:dark){:root.v2:not([data-skin]):not([data-theme="light"]) body{background:var(--bg)}}
+/* tarjeta de hoy con la atleta */
+#todayCard .td.todo{background:linear-gradient(90deg,#141416 0%,#141416 34%,rgba(20,20,22,.55) 56%,rgba(20,20,22,0) 78%),url(images/ui/hoy-atleta.jpg) right center/auto 100% no-repeat,#141416!important;min-height:270px;border-radius:26px;padding:26px 20px 22px}
+#todayCard .td.todo .td-k{opacity:.95;position:relative;padding-bottom:12px;letter-spacing:.06em}
+#todayCard .td.todo .td-k::after{content:"";position:absolute;left:0;bottom:0;width:58%;height:3px;border-radius:3px;background:var(--brand)}
+#todayCard .td.todo .td-q{font-size:40px;max-width:11ch}
+#todayCard .td.todo .td-s{max-width:20ch;opacity:.9}
+:root.v2:not([data-skin]) .td-cta{background:var(--brand);color:#fff;padding:13px 20px;font-size:17px;box-shadow:0 8px 20px color-mix(in srgb,var(--brand) 40%,transparent)}
+.td-cta .v6-db{width:26px;height:16px}
+/* títulos de sección con icono */
+.v6-ic{width:26px;height:26px;color:var(--ink);flex:none}
+.wk-h h3,#histTitle{display:inline-flex;align-items:center;gap:10px}
+/* reto semanal: oscuro con la kettlebell y anillo de progreso */
+#goalCard .goal.v6-g{position:relative;overflow:hidden;background:linear-gradient(90deg,#17171A 0%,#17171A 46%,rgba(23,23,26,.6) 66%,rgba(23,23,26,.1)),url(images/ui/kettlebell.jpg) right center/auto 100% no-repeat,#17171A;color:#fff;border:0;border-radius:24px;padding:18px}
+#goalCard .goal.v6-g .goal-cat{display:none}
+#goalCard .goal.v6-g .goal-txt h3{color:#fff;font-family:var(--f-display);font-size:24px;text-transform:uppercase;margin:0 0 4px}
+#goalCard .goal.v6-g .goal-txt p{color:rgba(255,255,255,.88);max-width:20ch}
+#goalCard .goal.v6-g .goal-txt b{color:#fff}
+#goalCard .goal.v6-g .goal-top{display:flex;align-items:center;gap:16px}
+#goalCard .goal.v6-g .streak{flex:none;width:96px;height:96px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(closest-side,#17171A 79%,transparent 80% 100%),conic-gradient(var(--brand) calc(var(--p,0)*1%),rgba(255,255,255,.16) 0);color:#fff;border:0;box-shadow:none}
+#goalCard .goal.v6-g .streak b{font-family:var(--f-display);font-size:40px;line-height:1;color:#fff}
+#goalCard .goal.v6-g .streak small{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+#goalCard .goal.v6-g .goal-foot{color:rgba(255,255,255,.8);border-color:rgba(255,255,255,.14)}
+#goalCard .goal.v6-g .goal-foot button{color:var(--brand);font-weight:800}
+#goalCard .goal.v6-g .goal-foot button::after{content:" →"}
+#goalCard .goal.v6-g [class*="gbar"] i,#goalCard .goal.v6-g [class*="goal-bar"] i{background:rgba(255,255,255,.18)}
+#goalCard .goal.v6-g .goal-nums button{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.2)}
+#goalCard .goal.v6-g .goal-nums button[aria-pressed=true]{background:var(--brand);border-color:var(--brand)}
+/* estadísticas con icono y mini gráfica */
+#v-log .stats .stat{position:relative;overflow:hidden;padding:14px 14px 12px;min-height:118px;border-radius:20px;background:var(--surface);box-shadow:0 6px 18px rgba(0,0,0,.05)}
+#v-log .stats .stat .v6-sic{display:block;width:30px;height:30px;color:var(--brand);margin-bottom:6px}
+#v-log .stats .stat .eyebrow{font-weight:800;color:var(--muted)}
+#v-log .stats .stat b{font-size:40px;position:relative;z-index:1}
+.v6-mb{position:absolute;right:10px;bottom:12px;display:flex;align-items:flex-end;gap:3px;height:34px}
+.v6-mb i{width:6px;border-radius:3px 3px 1px 1px;background:linear-gradient(180deg,var(--brand),color-mix(in srgb,var(--brand) 45%,#fff))}
+.v6-mb i:nth-child(1){opacity:.45}.v6-mb i:nth-child(2){opacity:.6}.v6-mb i:nth-child(3){opacity:.75}.v6-mb i:nth-child(4){opacity:.9}
+/* historial con foto */
+#v-log .wod.v6-w{position:relative;border-radius:20px}
+.v6-th{position:absolute;top:10px;right:10px;width:52px;height:52px;border-radius:12px;background:var(--ph) center/cover #222;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+#v-log .wod.v6-w .result{display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding-top:56px}
+.v6-clk{width:16px;height:16px;color:var(--brand);vertical-align:-3px;margin-right:4px}
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.97.0"></script>
@@ -11463,6 +11502,42 @@ document.documentElement.classList.add("v5");
 /* ---- Pantalla de entrada ---- */
 {const _ra=showAuth;showAuth=function(m){_ra(m);try{const v=$("#v-auth");if(!v||v.querySelector(".v5-hero"))return;
   v.insertAdjacentHTML("afterbegin",`<div class="v5-hero" style="--ph:url(images/ui/hero.jpg)"><div class="v5-logo">${v5i("dumb")}<b>TOCHINURI</b><small>CROSSFIT TRACKER</small></div><p>ENTRENA. REGISTRA.<br>EVOLUCIONA.</p></div>`)}catch(e){}}}
+
+/* ================= v152: inicio como la imagen de la usuaria =================
+   Foto de la atleta en «¿Qué vas a entrenar hoy?», reto semanal oscuro con kettlebell y anillo, iconos en los títulos,
+   estadísticas con icono y mini gráfica, e historial con foto (mancuerna o kettlebell). Las funciones no cambian. */
+const V6={cal:'<rect x="4" y="5" width="16" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M4 10h16M8 14h2M12 14h2M16 14h0M8 17.5h2M12 17.5h2"/>',
+  hist:'<rect x="4" y="5" width="16" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M4 10h16"/><path d="M9 14h4v4"/><path d="M13 14l-4 4"/>',
+  db:'<path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4v4h-4z"/>',
+  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'};
+const v6i=(k,c)=>`<svg class="${c||"v6-ic"}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${V6[k]}</svg>`;
+function v6Home(){const v=$("#v-log");if(!v||v.hidden&&!profile)return;
+  /* botón de hoy con mancuerna */
+  v.querySelectorAll(".td-cta").forEach(c=>{if(!c.querySelector(".v6-db"))c.insertAdjacentHTML("afterbegin",v6i("db","v6-db"))});
+  /* «Tu semana» con icono y días hechos / reto */
+  const wh=v.querySelector(".wk-h");if(wh){const h=wh.querySelector("h3");if(h&&!h.querySelector(".v6-ic")){h.insertAdjacentHTML("afterbegin",v6i("cal"));h.lastChild.textContent=" Tu semana"}
+    let st=null;try{st=streakInfo()}catch(e){}const sp=wh.querySelector("span.muted");if(sp&&st?.goal){const t=`${st.done} / ${st.goal} días`;if(sp.textContent!==t)sp.textContent=t}}
+  const ht=$("#histTitle");if(ht&&!ht.querySelector(".v6-ic"))ht.insertAdjacentHTML("afterbegin",v6i("hist"));
+  v6Goal();
+  /* estadísticas: icono y mini gráfica */
+  const S=v.querySelectorAll(".stats .stat");if(S.length===3){const wk=(()=>{try{const m=weekCounts(),n=mondayOf(new Date());return[4,3,2,1,0].map(i=>m[isoD(addDays(n,-7*i))]||0)}catch(e){return[1,2,3,4,5]}})();
+    const mo=(()=>{const d=new Date(),o=[];for(let i=4;i>=0;i--){const k=isoD(new Date(d.getFullYear(),d.getMonth()-i,1)).slice(0,7);o.push(workouts.filter(w=>(w.date||"").startsWith(k)).length)}return o})();
+    let acc=0;const tot=mo.map(x=>acc+=x);
+    [["db",wk],["cal",mo],["trophy",tot]].forEach(([ic,vals],i)=>{const s=S[i];if(!s.querySelector(".v6-sic"))s.insertAdjacentHTML("afterbegin",v6i(ic,"v6-sic"));
+      const mx=Math.max(1,...vals);let mb=s.querySelector(".v6-mb");if(!mb){mb=document.createElement("span");mb.className="v6-mb";mb.setAttribute("aria-hidden","true");s.appendChild(mb)}
+      const hh=vals.map(x=>`<i style="height:${Math.max(14,Math.round(x/mx*100))}%"></i>`).join("");if(mb.dataset.h!==hh){mb.dataset.h=hh;mb.innerHTML=hh}})}
+  /* historial con foto */
+  v.querySelectorAll(".wod[data-id]").forEach(b=>{if(b.querySelector(".v6-th"))return;const w=workouts.find(x=>x.id===b.dataset.id);
+    const img=w&&(w.kind==="gym"||w.kind==="casa"||/fuerza|gym/i.test(w.type||""))?"images/ui/mancuerna.jpg":"images/ui/kettlebell.jpg";
+    b.classList.add("v6-w");b.insertAdjacentHTML("beforeend",`<span class="v6-th" style="--ph:url(${img})" aria-hidden="true"></span>`);
+    const r=b.querySelector(".result");if(r&&r.firstChild&&r.firstChild.nodeType===3&&/\d/.test(r.firstChild.nodeValue)){const t=document.createElement("span");t.innerHTML=v6i("clock","v6-clk")+esc(r.firstChild.nodeValue.trim());r.replaceChild(t,r.firstChild)}})}
+function v6Goal(){const g=$("#goalCard .goal");if(!g)return;g.classList.add("v6-g");let st=null;try{st=streakInfo()}catch(e){}
+  const s=g.querySelector(".streak");if(s&&st?.goal)s.style.setProperty("--p",String(Math.min(100,Math.round(st.done/st.goal*100))))}
+{const _ra=renderAll;renderAll=function(){_ra();try{v6Home()}catch(e){console.error(e)}}}
+{const _rg=renderGoal;renderGoal=function(){_rg();try{v6Goal()}catch(e){}}}
+{const _sh=show;show=function(v){_sh(v);if(v==="log")try{v6Home()}catch(e){}}}
+/* el historial se repinta al buscar o deslizar: se vuelve a decorar */
+{const L=$("#v-log");if(L)new MutationObserver(()=>{clearTimeout(v6Home.t);v6Home.t=setTimeout(()=>{try{v6Home()}catch(e){}},60)}).observe(L,{childList:true,subtree:true})}
 
 </script>
 

@@ -3131,6 +3131,15 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{b
 :root.v2:not([data-skin]) .mode-sw{border-radius:999px}:root.v2:not([data-skin]) .mode-sw button{border-radius:999px}
 :root.v2:not([data-skin]) .mode-sw button[aria-checked="true"]{background:var(--brand);color:#fff}
 :root.v2:not([data-skin]) .td-cta{background:var(--brand);color:#fff}
+
+/* v149: fotos de técnica */
+.exm{display:grid;grid-template-columns:1fr 1fr;gap:8px}.exm figure{margin:0;position:relative}
+.exm img,.exm-v{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;display:block;background:#E6E5E8}
+.exm-v{grid-column:1/-1;aspect-ratio:16/10}
+.exm figcaption{position:absolute;left:8px;bottom:8px;padding:3px 9px;border-radius:999px;background:rgba(17,17,20,.72);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.exm-bar{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.exm-b{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;font-weight:700;font-size:13px;cursor:pointer}
+.exm-back{margin-top:8px}
+.gs3 .gs-anim .exm img{max-height:24vh;width:auto;margin:0 auto}.gs3 .gs-anim .exm-bar,.gs3 .gs-anim .an-cues{display:none}
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.97.0"></script>
@@ -11310,6 +11319,22 @@ document.addEventListener("input",ev=>{if(ev.target.closest?.("#wodForm"))effLiv
     const sv=$("#gsSave");if(sv)sv.textContent="Guardar resultado";
     const cl=$("#gsClose");if(cl&&navigator.share&&!$("#gsShare")){const b=document.createElement("button");b.type="button";b.className="btn";b.id="gsShare";b.textContent="Compartir";
       b.onclick=()=>{navigator.share({title:"TochiNuri",text:`He terminado «${g?.title||"mi entreno"}» en TochiNuri: ${mins} min${K?` · ≈ ${fmtKcal(K)} kcal`:""} 💪`}).catch(()=>{})};cl.before(b)}}catch(e){}}}
+
+/* v149: fotos (y en el futuro vídeos) de personas reales en lugar del muñeco.
+   EX_MEDIA[clave de animación] = {f:{front,side,video}, m:{…}}. Si hay vídeo, se ve el vídeo en bucle; si no, las fotos de frente y de lado. */
+const EX_MEDIA={squat:{f:{front:"images/ex/squat-f-front.jpg",side:"images/ex/squat-f-side.jpg"},m:{front:"images/ex/squat-m-front.jpg",side:"images/ex/squat-m-side.jpg"},cues:["Pies a la anchura de hombros","Cadera atrás y abajo","Rodillas hacia fuera","Talones en el suelo","Pecho alto, manos juntas"]}};
+let exMediaSex=null;
+const exMediaKey=ex=>{try{const a=animFor(ex);return Object.keys(EX_MEDIA).find(k=>PAT[k]===a.P)||null}catch(e){return null}};
+{const _ma=mountAnim;mountAnim=function(box,ex){const k=box&&!window.__noMedia&&exMediaKey(ex);if(!k)return _ma(box,ex);const M=EX_MEDIA[k];
+  const paint=()=>{const sx=exMediaSex||(typeof profile!=="undefined"&&profile?.sex==="hombre"?"m":"f"),S=M[sx]||M.f;
+    box.innerHTML=`<div class="exm">${S.video?`<video class="exm-v" src="${S.video}" autoplay muted loop playsinline aria-label="Vídeo: ${esc(ex.n)}"></video>`:
+      `<figure><img src="${S.front}" alt="${esc(ex.n)} de frente" loading="lazy"><figcaption>De frente</figcaption></figure><figure><img src="${S.side}" alt="${esc(ex.n)} de lado" loading="lazy"><figcaption>De lado</figcaption></figure>`}</div>
+      <div class="exm-bar"><button type="button" class="exm-b" data-sx="${sx==="m"?"f":"m"}">${sx==="m"?"Ver con chica":"Ver con chico"}</button><button type="button" class="exm-b" data-anim>Ver el movimiento</button></div>
+      ${M.cues?`<ul class="an-cues">${M.cues.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`:""}`;
+    box.querySelector("[data-sx]").onclick=b=>{exMediaSex=b.currentTarget.dataset.sx;paint()};
+    box.querySelector("[data-anim]").onclick=()=>{window.__noMedia=true;try{_ma(box,ex)}finally{window.__noMedia=false}
+      const back=document.createElement("button");back.type="button";back.className="exm-b exm-back";back.textContent="Ver fotos";back.onclick=paint;box.appendChild(back)}};
+  paint();return k}}
 
 </script>
 

@@ -580,6 +580,14 @@ select{background:var(--surface);border:1px solid var(--line);border-radius:9px;
 /* favoritos */
 :root{--star:#e0a100}
 .lib-row{display:flex;align-items:stretch;gap:6px}
+.ex-grp{margin:0}.ex-grp>summary{list-style:none;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 12px;cursor:pointer;color:var(--ink);min-height:46px}
+.ex-grp>summary::-webkit-details-marker{display:none}
+.ex-grp>summary .t{flex:1;min-width:0}.ex-grp>summary .t b{display:block;font-weight:600}.ex-grp>summary .t small{color:var(--muted);font-size:13px;display:block}
+.ex-grp>summary .grp-chev{transition:transform .2s;color:var(--muted);font-size:18px;line-height:1}.ex-grp[open]>summary .grp-chev{transform:rotate(90deg)}
+.ex-grp[open]>summary{border-color:var(--brand)}
+.ex-grp-list{display:flex;flex-direction:column;gap:6px;margin:6px 0 0 14px;padding-left:10px;border-left:2px solid var(--line)}
+.ex-grp-list .picker-row{margin-bottom:0}
+#pickerList .ex-grp{margin-bottom:6px}
 .lib-row .lib-item{flex:1;min-width:0}
 .star-btn{flex:none;width:48px;border:1px solid var(--line);background:var(--surface);border-radius:10px;cursor:pointer;display:grid;place-items:center;color:var(--muted)}
 .star-btn svg,.chip-star svg,.fav-pill svg{width:22px;height:22px}
@@ -3817,6 +3825,19 @@ EX.push(
  const w=EX.find(e=>e.n==="Handstand Walk");if(w&&!w.y)w.y="yho"}
 function normC(s){return norm(s).replace(/[\s\-–_.·()/]+/g,"")}
 const exAZ=(a,b)=>a.n.localeCompare(b.n,"es",{sensitivity:"base",numeric:true});
+/* Familias que se juntan en un desplegable en Biblioteca y en el selector (v159). Para añadir otra, poner aquí el principio del nombre. */
+const EX_GROUPS=["Cruce de poleas"];
+const exGroupOf=e=>EX_GROUPS.find(f=>norm(e.n).startsWith(norm(f)+" "));
+function groupedHTML(list,row,{open=false,openIf=null,cat=null}={}){
+  const done=new Set(),out=[];
+  for(const e of list){const g=exGroupOf(e);
+    if(!g){out.push(row(e));continue}
+    if(done.has(g))continue;done.add(g);
+    const mem=list.filter(x=>exGroupOf(x)===g);
+    if(mem.length<2){out.push(row(e));continue}
+    const op=open||(openIf&&mem.some(openIf)),c=cat?cat(mem[0]):null;
+    out.push(`<details class="ex-grp"${op?" open":""}><summary>${c?`<span class="plate" style="--c:${c}"></span>`:""}<span class="t"><b>${esc(g)}</b><small>${mem.length} opciones · toca para verlas</small></span><span class="grp-chev">›</span></summary><div class="ex-grp-list">${mem.map(row).join("")}</div></details>`)}
+  return out.join("")}
 const exFor=k=>(k==="gym"?EX.filter(e=>isGymCat(e.c)||e.y):EX.filter(e=>!isGymCat(e.c))).sort(exAZ);
 const catIn=(e,k)=>k==="gym"?(isGymCat(e.c)?e.c:e.y):e.c;
 const catsFor=k=>Object.entries(CATS).filter(([c])=>isGymCat(c)===(k==="gym"));
@@ -5276,7 +5297,7 @@ function renderPicker(){
   }else{
     const cats=pickerCat==="all"||!CATS[pickerCat]?catsFor(formKind):[[pickerCat,CATS[pickerCat]]];
     if(pickerCat==="all"){const fl=PX.filter(e=>F.has(e.n)&&match(e));if(fl.length)h+=`<div class="picker-group"><span class="chip-star">${STAR(true)}</span>Favoritos</div>`+fl.map(item).join("")}
-    for(const [k,c] of cats){const l=PX.filter(e=>catIn(e,formKind)===k&&match(e));if(l.length)h+=`<div class="picker-group"><span class="plate" style="--c:${c.c}"></span>${c.n}</div>`+l.map(item).join("")}
+    for(const [k,c] of cats){const l=PX.filter(e=>catIn(e,formKind)===k&&match(e));if(l.length)h+=`<div class="picker-group"><span class="plate" style="--c:${c.c}"></span>${c.n}</div>`+groupedHTML(l,item,{open:!!q,openIf:e=>e.n===cur,cat:()=>c.c})}
   }
   if(!h)h=`<p class="picker-empty">No hay ejercicios con «${esc(raw)}».</p>`;
   if(cur&&!q)h=`<button type="button" class="picker-item custom" data-pick="">Quitar ejercicio elegido</button>`+h;
@@ -5382,7 +5403,7 @@ function renderLib(){
   if(libCat==="fav"&&!F.size){
     $("#libList").innerHTML=`<div class="empty"><h3>Aún no tienes favoritos</h3><p style="margin:0">Toca la ${STAR(false).replace("<svg",'<svg class="inline-star"')} de cualquier ejercicio y aparecerá aquí.</p></div>`;return;
   }
-  $("#libList").innerHTML=list.length?list.map(e=>`<div class="lib-row"><button class="lib-item" data-i="${EX.indexOf(e)}"><span class="plate" style="--c:${CATS[catIn(e,mode)].c}"></span><span class="t"><b>${esc(e.n)}</b><small>${esc(e.m.slice(0,3).join(" · "))}</small></span>${(()=>{const a=ANALYSIS.get(norm(e.n))||[],ap=ANALYSIS.get(norm(e.n)+"|p")||[];if(!a.length&&!ap.length)return"";const s=a.length?a[a.length-1].cmp?.status:null;return`<span class="mini-trend">${s==="up"?`<span class="u">▲</span>`:s==="down"?`<span class="d">▼</span>`:""} ${a.length+ap.length}×${ap.length?" "+DROP_SVG:""}</span>`})()}<span class="chev">›</span></button><button class="star-btn" data-fav="${EX.indexOf(e)}" aria-pressed="${F.has(e.n)}" aria-label="${F.has(e.n)?"Quitar de favoritos":"Añadir a favoritos"}: ${esc(e.n)}">${STAR(F.has(e.n))}</button></div>`).join("")
+  $("#libList").innerHTML=list.length?groupedHTML(list,e=>`<div class="lib-row"><button class="lib-item" data-i="${EX.indexOf(e)}"><span class="plate" style="--c:${CATS[catIn(e,mode)].c}"></span><span class="t"><b>${esc(e.n)}</b><small>${esc(e.m.slice(0,3).join(" · "))}</small></span>${(()=>{const a=ANALYSIS.get(norm(e.n))||[],ap=ANALYSIS.get(norm(e.n)+"|p")||[];if(!a.length&&!ap.length)return"";const s=a.length?a[a.length-1].cmp?.status:null;return`<span class="mini-trend">${s==="up"?`<span class="u">▲</span>`:s==="down"?`<span class="d">▼</span>`:""} ${a.length+ap.length}×${ap.length?" "+DROP_SVG:""}</span>`})()}<span class="chev">›</span></button><button class="star-btn" data-fav="${EX.indexOf(e)}" aria-pressed="${F.has(e.n)}" aria-label="${F.has(e.n)?"Quitar de favoritos":"Añadir a favoritos"}: ${esc(e.n)}">${STAR(F.has(e.n))}</button></div>`,{open:!!q&&libCat!=="fav",cat:e=>CATS[catIn(e,mode)].c})
     :`<div class="empty"><p style="margin:0">No hay ningún ejercicio con «${esc($("#libSearch").value)}». Prueba con el nombre en inglés.</p></div>`;
   $("#libList").querySelectorAll(".lib-item").forEach(b=>b.onclick=()=>{returnTo="lib";openEx(EX[b.dataset.i])});
   $("#libList").querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>toggleFav(EX[b.dataset.fav].n));

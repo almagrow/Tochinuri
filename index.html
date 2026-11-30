@@ -10751,6 +10751,9 @@ function gsPaint(full){if(!GS)return;const x=gsCur(),rest=GS.ph==="rest",show=re
   c.classList.add("an-flat-scope")}}
 {const _q=qaItems;qaItems=function(){const L=_q(),i=L.findIndex(x=>x.id==="plan");L.splice(i+1,0,{id:"casa",label:"En casa",ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',fn:()=>openCasa("home")});return L}}
 {const s=$("#sheetHome");if(s)s.onclick=()=>{closeSheet();openCasa("home")}}
+/* v168: en Gym, el «+» ya no muestra «Repetir el último» ni «Entreno guiado en casa» (en CrossFit siguen). */
+{const _os=openSheet;openSheet=function(){_os();if(mode!=="gym")return;["#sheetRepeat","#sheetHome"].forEach(q=>{const b=$(q);if(b)b.hidden=true});
+  const f=[...document.querySelectorAll("#sheet .sheet-opt")].find(b=>!b.hidden&&!b.classList.contains("sheet-cancel"));if(f)f.focus()}}
 
 /* v103: «En casa» como tercer apartado junto a CrossFit y Gym */
 {const _pm=paintModeSw;paintModeSw=function(){_pm();const el=$("#modeNow");if(!el||el.querySelector("[data-casa]"))return;

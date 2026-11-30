@@ -1761,6 +1761,7 @@ html.gs-lock,html.gs-lock body{overflow:hidden}
 .pl-dose{flex:none;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--brand) 12%,var(--surface));font-weight:800;font-size:14px;white-space:nowrap}
 .pl-see{display:block;margin:8px 0 0;padding:6px 0;border:0;background:none;color:var(--brand);font-weight:700;font-size:13.5px;cursor:pointer}
 .pl-anim{margin-top:6px;width:100%}.pl-anim[hidden]{display:none}.pl-chips.pl-row label{white-space:nowrap;padding:8px 10px}.pl-anim .ex-anim-wrap{max-width:360px}
+.pl-top{display:flex;justify-content:flex-end;margin:0 0 10px}.pl-top .btn{min-height:40px;font-size:14px;padding:8px 14px}
 .pl-act{display:flex;flex-direction:column;gap:8px;margin:18px 0 6px}.pl-act>.btn{min-height:52px;font-size:16px}.pl-act2{display:flex;gap:8px}.pl-act2 .btn{flex:1}
 .td-plan{margin-top:10px;background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 10%,var(--surface)),var(--surface))}
 .pl-pop{text-align:center}.pl-pop p{margin:0 0 14px;line-height:1.45}.pl-pe{font-size:40px;display:block;margin-bottom:4px}
@@ -10428,13 +10429,13 @@ function renderPlan(){const v=$("#v-plan");if(!v)return;const a=plAns||plState()
   const row=(e,i)=>`<li class="pl-ex"><div class="pl-exh"><span class="pl-n">${i+1}</span><div class="pl-exn"><b>${esc(e.n)}</b>${findEx(e.n)&&!e.wu?`<button type="button" class="link-btn pl-info" data-plinfo="${esc(e.n)}">Ficha</button>`:""}</div><span class="pl-dose mono">${esc(plDose(e))}</span></div>
      <button type="button" class="pl-see" data-plsee="${e.wu||""}" data-pln="${esc(e.n)}" aria-expanded="false">▶ Ver cómo se hace</button><div class="pl-anim" hidden></div></li>`;
   const $v=$("#v-plan");
-  $v.innerHTML=`<div class="pl-hero"><span class="pl-he">${ty[1]}</span><div><span class="eyebrow">Tu entreno de hoy</span><h2>${esc(ty[2])}</h2><p>${parts.map(p=>p[1]+" "+p[2]).join(" · ")}</p></div></div>
+  $v.innerHTML=`<div class="pl-top"><button type="button" class="btn" id="plRedo">✏️ Cambiar respuestas</button></div><div class="pl-hero"><span class="pl-he">${ty[1]}</span><div><span class="eyebrow">Tu entreno de hoy</span><h2>${esc(ty[2])}</h2><p>${parts.map(p=>p[1]+" "+p[2]).join(" · ")}</p></div></div>
     <div class="pl-facts"><span><b>${P.T}</b> min</span><span><b>${P.warm.length+P.ex.length}</b> ejercicios</span>${K?`<span class="kc"><b>≈ ${fmtKcal(K)}</b> kcal</span>`:""}<span>${["🙂 Suave","😤 Media","🔥 Fuerte"][(Number(st.a.int)||2)-1]}</span></div>
     ${limTxt.length||P.jumps?`<p class="pl-lim">🩹 ${limTxt.length?`Sin ejercicios que carguen ${limTxt.join(", ").replace(/, ([^,]*)$/," ni $1")}`:"Sin saltos"}${limTxt.length&&P.jumps?" y sin saltos":""}.</p>`:""}
     <div class="pl-blk"><h3><span>1</span> Calentamiento <small>${P.T<=30?"5":"7"} min</small></h3><ol class="pl-list">${P.warm.map(row).join("")}</ol></div>
     <div class="pl-blk"><h3><span>2</span> Parte principal</h3><p class="pl-fmt">${esc(P.fmt)}</p><ol class="pl-list">${P.ex.map((e,i)=>row(e,i)).join("")}</ol></div>
     <div class="pl-blk"><h3><span>3</span> Vuelta a la calma <small>3–5 min</small></h3><p class="pl-fmt">Camina suave y estira las zonas trabajadas, 20–30 s cada una, sin rebotes.</p></div>
-    <div class="pl-act"><button type="button" class="btn primary" id="plGo">✅ Apuntar este entreno</button><div class="pl-act2"><button type="button" class="btn" id="plAlt">🔄 Otra opción</button><button type="button" class="btn" id="plRedo">✏️ Cambiar respuestas</button></div></div>
+    <div class="pl-act"><button type="button" class="btn primary" id="plGo">✅ Apuntar este entreno</button><div class="pl-act2"><button type="button" class="btn" id="plAlt">🔄 Otra opción</button></div></div>
     <p class="muted pl-note">Es una propuesta orientativa. Si algo duele, para.</p>`;
   $v.querySelectorAll("[data-pln]").forEach(b=>b.onclick=()=>{const box=b.nextElementSibling,open=!box.hidden;box.hidden=open;b.setAttribute("aria-expanded",String(!open));b.textContent=open?"▶ Ver cómo se hace":"▾ Ocultar";
     if(!open&&!box.firstChild){try{const id=b.dataset.plsee;if(id&&typeof WU_PAT!=="undefined"&&WU_PAT[id])mountAnim(box,{n:b.dataset.pln,pat:WU_PAT[id]});else mountAnim(box,findEx(b.dataset.pln)||{n:b.dataset.pln,c:"otr"})}catch(e){box.textContent="Sin animación para este ejercicio."}}});

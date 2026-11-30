@@ -10465,7 +10465,7 @@ function planDailyPop(){try{if(!profile||localStorage.getItem("tn-plan-pop")===t
     document.body.appendChild(ov);ov.querySelector(".btn.primary").focus();
     ov.querySelectorAll("[data-pp]").forEach(b=>b.onclick=()=>{ov.remove();if(b.dataset.pp==="go")openPlan(false);if(b.dataset.pp==="new")openPlan(true)})};
   setTimeout(go,Math.max(300,2500-performance.now()))}
-{const _ra=renderAll;let done=false;renderAll=function(){_ra();if(!done&&profile){done=true;planDailyPop()}}}
+/* v167: el aviso diario «¿Planificamos tu entreno de hoy?» ya no sale al abrir la app (lo pidió la usuaria). planDailyPop() se queda sin usar. */
 {const _o=openEx;openEx=function(ex){_o(ex);if(returnTo==="plan")setNav("Ejercicio","Mi plan",()=>{returnTo="log";openPlan(false)})}}
 
 /* ================= v101: Entreno guiado y retos de 28 días en casa =================

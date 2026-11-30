@@ -3826,18 +3826,19 @@ EX.push(
 function normC(s){return norm(s).replace(/[\s\-–_.·()/]+/g,"")}
 const exAZ=(a,b)=>a.n.localeCompare(b.n,"es",{sensitivity:"base",numeric:true});
 /* Familias que se juntan en un desplegable en Biblioteca y en el selector (v159). Para añadir otra, poner aquí el principio del nombre. */
-const EX_GROUPS=["Cruce de poleas"];
-const exGroupOf=e=>EX_GROUPS.find(f=>norm(e.n).startsWith(norm(f)+" "));
+/* Cada familia: texto (principio del nombre) o {n: título, m: [nombres exactos]} cuando los nombres no empiezan igual. */
+const EX_GROUPS=["Cruce de poleas",{n:"Press banca con barra",m:["Bench Press","Press banca inclinado con barra","Press banca declinado"]}];
+const exGroupOf=e=>{const g=EX_GROUPS.find(f=>typeof f==="string"?norm(e.n).startsWith(norm(f)+" "):f.m.includes(e.n));return g&&(g.n||g)};
 function groupedHTML(list,row,{open=false,openIf=null,cat=null}={}){
   const done=new Set(),out=[];
   for(const e of list){const g=exGroupOf(e);
-    if(!g){out.push(row(e));continue}
+    if(!g){out.push({k:e.n,h:row(e)});continue}
     if(done.has(g))continue;done.add(g);
     const mem=list.filter(x=>exGroupOf(x)===g);
-    if(mem.length<2){out.push(row(e));continue}
+    if(mem.length<2){out.push({k:e.n,h:row(e)});continue}
     const op=open||(openIf&&mem.some(openIf)),c=cat?cat(mem[0]):null;
-    out.push(`<details class="ex-grp"${op?" open":""}><summary>${c?`<span class="plate" style="--c:${c}"></span>`:""}<span class="t"><b>${esc(g)}</b><small>${mem.length} opciones · toca para verlas</small></span><span class="grp-chev">›</span></summary><div class="ex-grp-list">${mem.map(row).join("")}</div></details>`)}
-  return out.join("")}
+    out.push({k:g,h:`<details class="ex-grp"${op?" open":""}><summary>${c?`<span class="plate" style="--c:${c}"></span>`:""}<span class="t"><b>${esc(g)}</b><small>${mem.length} opciones · toca para verlas</small></span><span class="grp-chev">›</span></summary><div class="ex-grp-list">${mem.map(row).join("")}</div></details>`})}
+  return out.map((o,i)=>({...o,i})).sort((a,b)=>a.k.localeCompare(b.k,"es",{sensitivity:"base",numeric:true})||a.i-b.i).map(o=>o.h).join("")}
 const exFor=k=>(k==="gym"?EX.filter(e=>isGymCat(e.c)||e.y):EX.filter(e=>!isGymCat(e.c))).sort(exAZ);
 const catIn=(e,k)=>k==="gym"?(isGymCat(e.c)?e.c:e.y):e.c;
 const catsFor=k=>Object.entries(CATS).filter(([c])=>isGymCat(c)===(k==="gym"));

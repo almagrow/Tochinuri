@@ -3825,17 +3825,68 @@ EX.push(
  const w=EX.find(e=>e.n==="Handstand Walk");if(w&&!w.y)w.y="yho"}
 function normC(s){return norm(s).replace(/[\s\-–_.·()/]+/g,"")}
 const exAZ=(a,b)=>a.n.localeCompare(b.n,"es",{sensitivity:"base",numeric:true});
-/* Familias que se juntan en un desplegable en Biblioteca y en el selector (v159). Para añadir otra, poner aquí el principio del nombre. */
-/* Cada familia: texto (principio del nombre) o {n: título, m: [nombres exactos], p: nombre base opcional} cuando los nombres no empiezan igual. */
-const EX_GROUPS=["Cruce de poleas",{n:"Press banca con barra",m:["Bench Press","Press banca inclinado con barra","Press banca declinado"]},{n:"Press con mancuernas",m:["Press banca con mancuernas","Press inclinado con mancuernas"]},{n:"Flexiones",m:["Push-up (flexión)","Flexión con rodillas apoyadas","Flexión inclinada"]},{n:"Contractora",m:["Contractora (pec deck)","Contractora superior"]},{n:"Jalón al pecho",p:"Jalón al pecho",m:["Jalón agarre estrecho","Jalón agarre supino","Jalón a una mano","Jalón en máquina convergente"]},{n:"Remo en polea baja",p:"Remo en polea baja"}];
-/* p: además, el propio nombre y todo lo que empiece por él (p. ej. los agarres de polea «Jalón al pecho · …»). */
-const exGroupOf=e=>{const n=norm(e.n),g=EX_GROUPS.find(f=>typeof f==="string"?n.startsWith(norm(f)+" "):(f.m||[]).includes(e.n)||(f.p&&(n===norm(f.p)||n.startsWith(norm(f.p)+" "))));return g&&(g.n||g)};
+/* Familias que se juntan en un desplegable en Biblioteca y en el selector (v159–v166): el mismo ejercicio con otra posición, agarre o material.
+   Cada familia: texto (principio del nombre) o {n: título, m: [nombres exactos, en el orden en que salen], p: nombre base que incluye todo lo que empiece por él}.
+   Solo se agrupa dentro de cada lista (cada músculo) y si hay al menos 2. Los ejercicios no se renombran, así el historial no cambia. */
+const EX_GROUPS=[
+ /* Pecho */
+ "Cruce de poleas",
+ {n:"Press banca con barra",m:["Bench Press","Press banca inclinado con barra","Press banca declinado"]},
+ {n:"Press con mancuernas",m:["Press banca con mancuernas","Press inclinado con mancuernas"]},
+ {n:"Flexiones",m:["Push-up (flexión)","Flexión con rodillas apoyadas","Flexión inclinada"]},
+ {n:"Contractora",m:["Contractora (pec deck)","Contractora superior"]},
+ /* Espalda */
+ {n:"Jalón al pecho",p:"Jalón al pecho",m:["Jalón agarre estrecho","Jalón agarre supino","Jalón a una mano","Jalón en máquina convergente"]},
+ {n:"Remo en polea baja",p:"Remo en polea baja"},
+ {n:"Dominadas",m:["Pull-up (dominada)","Dominada supina (chin-up)","Dominada neutra","Dominada lastrada","Dominada asistida en máquina"]},
+ {n:"Remo con barra",m:["Remo con barra","Remo Pendlay","Remo Yates"]},
+ {n:"Remo con mancuerna",m:["Remo con mancuerna a una mano","Remo con mancuernas apoyado en banco","Remo Seal","Remo Kroc","Remo gorila"]},
+ {n:"Remo en T",m:["Remo en T","Remo Meadows"]},
+ {n:"Remo invertido",m:["Remo invertido con barra","Ring Row"]},
+ {n:"Peso muerto",m:["Deadlift (peso muerto)","Rack pull"]},
+ {n:"Hiperextensiones",m:["Hiperextensiones lumbares","Back Extension"]},
+ /* Piernas */
+ {n:"Sentadilla",m:["Sentadilla libre con barra","Front Squat","Sentadilla con cinturón","Sentadilla con mancuernas","Sentadilla en Smith","Sentadilla hack","Sentadilla pendular (péndulo)","Sentadilla sumo con barra","Sentadilla sumo con mancuerna"]},
+ {n:"Zancadas",p:"Zancada",m:["Lunges (zancadas)"]},
+ {n:"Prensa de piernas",p:"Prensa de piernas",m:["Prensa horizontal","Prensa a una pierna"]},
+ {n:"Extensión de cuádriceps",p:"Extensión de cuádriceps"},
+ {n:"Curl femoral",p:"Curl femoral",m:["Curl femoral tumbado","Curl femoral sentado","Curl femoral de pie","Curl femoral a una pierna"]},
+ {n:"Peso muerto rumano",m:["Romanian Deadlift (RDL)","Peso muerto rumano con mancuernas","Peso muerto piernas rígidas"]},
+ {n:"Elevación de gemelos",p:"Elevación de gemelos",m:["Elevación de gemelos de pie","Elevación de gemelos sentado","Elevación de gemelos en prensa","Elevación de gemelos en multipower","Elevación de gemelos tipo burro","Elevación de gemelos a una pierna"]},
+ {n:"Subida al escalón",m:["Subida al escalón (step-up)","Step-up con mancuernas"]},
+ {n:"Aductores",m:["Aductores en máquina","Aducción en polea baja"]},
+ /* Glúteo */
+ {n:"Hip thrust y puente",m:["Hip thrust con barra","Puente de glúteo"]},
+ /* Hombro */
+ {n:"Press de hombro",m:["Strict Press (press militar)","Press militar con mancuernas","Press Arnold","Press de hombro en máquina"]},
+ {n:"Elevaciones laterales",p:"Elevaciones laterales"},
+ {n:"Deltoides posterior",m:["Pájaros (deltoides posterior)","Contractora inversa"]},
+ /* Bíceps */
+ {n:"Curl con barra",m:["Curl con barra","Curl con barra Z"]},
+ {n:"Curl con mancuernas",m:["Curl con mancuernas","Curl martillo","Curl inclinado con mancuernas","Curl concentrado"]},
+ /* Tríceps */
+ {n:"Extensión de tríceps",m:["Extensión de tríceps en polea","Extensión con cuerda","Extensión de tríceps sobre la cabeza","Press francés"]},
+ {n:"Fondos de tríceps",m:["Fondos en banco","Ring Dip"]},
+ /* Core */
+ {n:"Plancha",p:"Plancha"},
+ {n:"Crunch",m:["Crunch abdominal","Crunch en polea"]},
+ /* Cardio */
+ {n:"Bicicleta",m:["Bicicleta estática","Bicicleta de spinning","Assault / Echo Bike","Bike Erg"]},
+ {n:"Correr",m:["Run (carrera)","Cinta de correr","Sprint","Shuttle Run (ida y vuelta)"]},
+ {n:"Comba",m:["Single-Under","Double-Under"]}
+];
+const gTitle=f=>typeof f==="string"?f:f.n;
+const gIn=(f,e)=>{const n=norm(e.n);return typeof f==="string"?n.startsWith(norm(f)+" "):(f.m||[]).includes(e.n)||!!(f.p&&(n===norm(f.p)||n.startsWith(norm(f.p)+" ")))};
+const exGroupOf=e=>{const g=EX_GROUPS.find(f=>gIn(f,e));return g&&gTitle(g)};
+/* Orden dentro del grupo: el que se llama como el grupo, luego el orden de m, luego el resto por orden alfabético. */
+function gOrder(g,list){const f=EX_GROUPS.find(x=>gTitle(x)===g),m=(f&&f.m)||[],rk=e=>norm(e.n)===norm(g)?-1:m.includes(e.n)?m.indexOf(e.n):999;
+  return list.slice().sort((a,b)=>rk(a)-rk(b)||exAZ(a,b))}
 function groupedHTML(list,row,{open=false,openIf=null,cat=null}={}){
   const done=new Set(),out=[];
   for(const e of list){const g=exGroupOf(e);
     if(!g){out.push({k:e.n,h:row(e)});continue}
     if(done.has(g))continue;done.add(g);
-    const mem=list.filter(x=>exGroupOf(x)===g).sort((a,b)=>(norm(b.n)===norm(g))-(norm(a.n)===norm(g)));
+    const mem=gOrder(g,list.filter(x=>exGroupOf(x)===g));
     if(mem.length<2){out.push({k:e.n,h:row(e)});continue}
     const op=open||(openIf&&mem.some(openIf)),c=cat?cat(mem[0]):null;
     out.push({k:g,h:`<details class="ex-grp"${op?" open":""}><summary>${c?`<span class="plate" style="--c:${c}"></span>`:""}<span class="t"><b>${esc(g)}</b><small>${mem.length} opciones · toca para verlas</small></span><span class="grp-chev">›</span></summary><div class="ex-grp-list">${mem.map(row).join("")}</div></details>`})}

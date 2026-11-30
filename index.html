@@ -3827,7 +3827,7 @@ function normC(s){return norm(s).replace(/[\s\-–_.·()/]+/g,"")}
 const exAZ=(a,b)=>a.n.localeCompare(b.n,"es",{sensitivity:"base",numeric:true});
 /* Familias que se juntan en un desplegable en Biblioteca y en el selector (v159). Para añadir otra, poner aquí el principio del nombre. */
 /* Cada familia: texto (principio del nombre) o {n: título, m: [nombres exactos]} cuando los nombres no empiezan igual. */
-const EX_GROUPS=["Cruce de poleas",{n:"Press banca con barra",m:["Bench Press","Press banca inclinado con barra","Press banca declinado"]},{n:"Press con mancuernas",m:["Press banca con mancuernas","Press inclinado con mancuernas"]}];
+const EX_GROUPS=["Cruce de poleas",{n:"Press banca con barra",m:["Bench Press","Press banca inclinado con barra","Press banca declinado"]},{n:"Press con mancuernas",m:["Press banca con mancuernas","Press inclinado con mancuernas"]},{n:"Flexiones",m:["Push-up (flexión)","Flexión con rodillas apoyadas","Flexión inclinada"]}];
 const exGroupOf=e=>{const g=EX_GROUPS.find(f=>typeof f==="string"?norm(e.n).startsWith(norm(f)+" "):f.m.includes(e.n));return g&&(g.n||g)};
 function groupedHTML(list,row,{open=false,openIf=null,cat=null}={}){
   const done=new Set(),out=[];

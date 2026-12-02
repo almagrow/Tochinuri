@@ -8134,11 +8134,15 @@ paintNight();
 /* La franja de arriba (hora y batería) siempre a juego: color de la cabecera si es oscuro; si es claro, el color de tinta del tema para que la hora se lea */
 const lumOf=c=>{const m=/rgba?\(([^)]+)\)/.exec(c||"");if(!m)return 1;const[r,g,b]=m[1].split(",").map(x=>parseFloat(x)/255);const f=v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4;return .2126*f(r)+.7152*f(g)+.0722*f(b)};
 paintStatusBar=function(){const hdr=document.querySelector("header.top"),root=document.documentElement;
-  let c=hdr?solidColor(getComputedStyle(hdr).backgroundColor):null;if(!c)c=solidColor(getComputedStyle(document.body).backgroundColor)||"rgb(236,239,242)";
-  const tmp=document.createElement("span");
-  if(lumOf(c)>.35){tmp.style.color=getComputedStyle(root).getPropertyValue("--ink").trim()||"#17202a";document.body.appendChild(tmp);c=getComputedStyle(tmp).color;tmp.remove();if(lumOf(c)>.2)c="rgb(17,17,17)"}
+  let c=hdr?solidColor(getComputedStyle(hdr).backgroundColor):null;if(!c)c=getComputedStyle(root).getPropertyValue("--bg").trim()||solidColor(getComputedStyle(document.body).backgroundColor)||"rgb(236,239,242)";
+  /* v172: la franja de arriba es siempre del color del tema (antes, en los temas claros se ponía oscura, y al cambiar día/noche se quedaba con el color viejo) */
   document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute("content",c));const st=$("#safeTop");if(st)st.style.background=c;root.style.setProperty("--safe-band",c)};
 requestAnimationFrame(paintStatusBar);
+/* v172: se repinta con cada cambio de tema o de día/noche, al volver a la app y de nuevo cuando acaba la transición de color */
+{const repaintBar=()=>{requestAnimationFrame(paintStatusBar);setTimeout(paintStatusBar,450);setTimeout(paintStatusBar,1200)};
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)repaintBar()});addEventListener("pageshow",repaintBar);
+ try{new MutationObserver(repaintBar).observe(document.documentElement,{attributes:true,attributeFilter:["data-night","data-skin","data-theme"]})}catch(e){}
+ repaintBar()}
 
 /* ================= Tochi estilo anime: ojos grandes y brillantes, animado ================= */
 let petUid=0;

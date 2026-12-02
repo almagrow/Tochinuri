@@ -1,0 +1,16 @@
+# Cabeceras de seguridad de Cloudflare Pages (sustituyen a las de netlify.toml, que ya no se usa).
+# CSP: solo se carga código propio (ningún script de terceros), los datos solo se envían a Supabase,
+# y la web no se puede incrustar en otras páginas. 'unsafe-inline' hace falta porque la app usa scripts y eventos dentro del HTML.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://oystbpatrbppgbpeqjqp.supabase.co wss://oystbpatrbppgbpeqjqp.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), payment=(), usb=()
+
+# El service worker siempre se comprueba en la red (así las versiones nuevas llegan enseguida).
+/sw.js
+  Cache-Control: no-cache
+
+# Librería con la versión en el nombre: se puede guardar para siempre.
+/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
